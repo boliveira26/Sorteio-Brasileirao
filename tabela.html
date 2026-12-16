@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabela Oficial e Rodadas - Brasileirão 2027 | CBF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tabela.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR FINA (MARINHO) -->
+  <div class="cbf-topbar">
+    <div class="container topbar-inner">
+      <span>BRASILEIRÃO SÉRIE ÚNICA 2027</span>
+      <span>DIRETORIA DE COMPETIÇÕES • CBF</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR PRINCIPAL CBF -->
+  <header class="cbf-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="cbf-brand-block" title="Início">
+        <img src="assets/img/cbf.png" alt="CBF">
+      </a>
+
+      <nav class="cbf-main-nav">
+        <a href="index.html" class="nav-link">INÍCIO</a>
+        <a href="potes.html" class="nav-link">POTES</a>
+        <a href="sorteio.html" class="nav-link">SORTEIO</a>
+        <a href="quadro.html" class="nav-link">QUADRO</a>
+        <a href="tabela.html" class="nav-link active">TABELA</a>
+        <a href="regulamento.html" class="nav-link">REGULAMENTO</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <button id="btnResetScores" type="button" class="btn-clean-mini" title="Zerar todos os placares">ZERAR PLACARES</button>
+        <div class="navbar-pill">
+          <span id="navMatchesCount">0 / 320 JOGOS</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL (COM SCROLL NATURAL DA PÁGINA) -->
+  <main class="container tabela-layout">
+
+    <!-- COLUNA DA ESQUERDA: 40 CLUBES NA TABELA GERAL -->
+    <section class="standings-pane">
+      <div class="pane-header">
+        <div class="pane-title-group">
+          <span class="cbf-green-tag"><span>FASE DE LIGA</span></span>
+          <h2 class="pane-title">CLASSIFICAÇÃO GERAL</h2>
+        </div>
+        <div class="standings-legend">
+          <span class="leg-pill leg-g8">1-8 OITAVAS</span>
+          <span class="leg-pill leg-g16">9-16 3ª FASE</span>
+          <span class="leg-pill leg-g24">17-24 2ª FASE (V)</span>
+          <span class="leg-pill leg-g32">25-32 2ª FASE (I)</span>
+          <span class="leg-pill leg-out">33-40 Z-8</span>
+        </div>
+      </div>
+
+      <div class="table-frame">
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th class="th-pos">#</th>
+              <th class="th-club">CLUBE</th>
+              <th class="th-num" title="Pontos">PTS</th>
+              <th class="th-num" title="Jogos">J</th>
+              <th class="th-num" title="Vitórias">V</th>
+              <th class="th-num" title="Empates">E</th>
+              <th class="th-num" title="Derrotas">D</th>
+              <th class="th-num" title="Gols Pró">GP</th>
+              <th class="th-num" title="Gols Contra">GC</th>
+              <th class="th-num" title="Saldo de Gols">SG</th>
+              <th class="th-num" title="Gols Fora de Casa">GF</th>
+              <th class="th-num" title="Aproveitamento">%</th>
+            </tr>
+          </thead>
+          <tbody id="standingsBody">
+            <!-- 40 linhas geradas dinamicamente via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COLUNA DA DIREITA: OS 20 JOGOS DA RODADA COM DESCRIÇÃO EM CIMA -->
+    <section class="matches-pane">
+      <div class="matches-header">
+        <div class="round-nav">
+          <button id="btnPrevRound" type="button" class="arrow-btn" aria-label="Rodada anterior">←</button>
+          <div class="round-info">
+            <span class="round-eyebrow">FASE DE LIGA</span>
+            <h3 id="currentRoundTitle" class="round-title">1ª RODADA</h3>
+          </div>
+          <button id="btnNextRound" type="button" class="arrow-btn" aria-label="Próxima rodada">→</button>
+        </div>
+
+        <div class="round-filter-box">
+          <select id="teamFilterSelect" class="cbf-select" aria-label="Filtrar por clube">
+            <option value="ALL">TODOS OS CLUBES</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 20 JOGOS ENCORPADOS (ORDENADOS CRONOLOGICAMENTE) -->
+      <div id="roundMatchesList" class="matches-grid-20">
+        <!-- Preenchido via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE EDIÇÃO DE DATA, HORÁRIO E ESTÁDIO (PADRÃO CBF) -->
+  <div id="matchEditModal" class="cbf-modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-eyebrow">GRADE DE TRANSMISSÃO</span>
+          <h3 id="modalMatchTitle" class="modal-title">DETALHES DA PARTIDA</h3>
+        </div>
+        <button id="btnCloseModal" type="button" class="modal-close" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- DATA -->
+        <div class="form-group">
+          <label for="inputModalDate">Data / Dia da Semana</label>
+          <input type="text" id="inputModalDate" class="modal-input" placeholder="Ex: SÁB 15/05/2027">
+          <div class="modal-shortcuts">
+            <button type="button" class="shortcut-btn" data-date="SÁB 00/00/2027">SÁBADO</button>
+            <button type="button" class="shortcut-btn" data-date="DOM 00/00/2027">DOMINGO</button>
+            <button type="button" class="shortcut-btn" data-date="QUA 00/00/2027">QUARTA</button>
+            <button type="button" class="shortcut-btn" data-date="QUI 00/00/2027">QUINTA</button>
+          </div>
+        </div>
+
+        <!-- HORÁRIO -->
+        <div class="form-group">
+          <label for="inputModalTime">Horário de Início (TV)</label>
+          <input type="text" id="inputModalTime" class="modal-input" placeholder="Ex: 16:00">
+          <div class="modal-shortcuts">
+            <button type="button" class="shortcut-btn" data-time="11:00">11:00</button>
+            <button type="button" class="shortcut-btn" data-time="16:00">16:00</button>
+            <button type="button" class="shortcut-btn" data-time="18:30">18:30</button>
+            <button type="button" class="shortcut-btn" data-time="20:00">20:00</button>
+            <button type="button" class="shortcut-btn" data-time="21:30">21:30</button>
+          </div>
+        </div>
+
+        <!-- ESTÁDIO -->
+        <div class="form-group">
+          <label for="inputModalStadium">Estádio / Cidade</label>
+          <input type="text" id="inputModalStadium" class="modal-input" placeholder="Ex: Maracanã (Rio de Janeiro)">
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnCancelModal" type="button" class="btn-modal btn-modal-cancel">CANCELAR</button>
+        <button id="btnSaveModal" type="button" class="btn-modal btn-modal-save">SALVAR DETALHES</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/drawEngine.js"></script>
+  <script src="assets/js/scheduler.js"></script>
+  <script src="assets/js/tabela.js"></script>
+</body>
+</html>

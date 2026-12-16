@@ -1,0 +1,973 @@
+/* =========================================================
+   FONTE OFICIAL CBF + SANS LIMPA
+   ========================================================= */
+@font-face {
+  font-family: 'Brasil2026';
+  src: url('../fonts/Brasil2026.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --white: #ffffff;
+  --cbf-navy: #001164;
+  --cbf-blue: #0033ff;
+  --cbf-blue-soft: #eef3ff;
+  --cbf-yellow: #ffdf00;
+  --cbf-green: #22b14c;
+  --cbf-green-light: #2bc458;
+  --border-light: #e7edf6;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: 1740px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+/* =========================================================
+   NAVBAR OFICIAL CBF
+   ========================================================= */
+.cbf-topbar {
+  background-color: var(--cbf-navy);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  height: 26px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cbf-navbar {
+  background-color: var(--cbf-blue);
+  height: 58px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cbf-brand-block {
+  position: relative;
+  height: 100%;
+  min-width: 110px;
+  background-color: var(--cbf-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 28px 0 20px;
+  margin-left: -36px;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0% 100%);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.cbf-brand-block img {
+  height: 38px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cbf-logo-fallback {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.2rem;
+  color: var(--cbf-navy);
+}
+
+.cbf-main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-right: auto;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--white);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--cbf-yellow);
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-fast-mini {
+  background-color: var(--cbf-yellow);
+  border: none;
+  color: var(--cbf-navy);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.18s ease;
+}
+
+.btn-fast-mini:hover:not(:disabled) {
+  background-color: var(--cbf-green);
+  color: var(--white);
+}
+
+.btn-fast-mini:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-reset-mini {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--white);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.18s ease;
+}
+
+.btn-reset-mini:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: var(--cbf-yellow);
+  color: var(--cbf-yellow);
+}
+
+.navbar-pill {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.cbf-subnav {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 40px;
+}
+
+.subnav-link {
+  text-decoration: none;
+  color: #334155;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+}
+
+.subnav-link:hover {
+  color: var(--cbf-blue);
+}
+
+.subnav-link.active {
+  color: var(--cbf-navy);
+  border-bottom-color: var(--cbf-yellow);
+}
+
+/* =========================================================
+   LAYOUT SEM SCROLL (TOPO FULL + 2 COLUNAS SIMÉTRICAS)
+   ========================================================= */
+.draw-layout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 14px;
+  padding-bottom: 16px;
+}
+
+.stage-card {
+  flex-shrink: 0;
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 12px 26px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.stage-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.draw-globe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.globe-glass {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2.5px solid var(--cbf-blue);
+  background: radial-gradient(circle at 32% 30%, #ffffff 0%, #e7f0ff 65%, #c7daff 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset -4px -6px 12px rgba(0, 51, 255, 0.14), 0 6px 14px rgba(0, 17, 100, 0.1);
+}
+
+.globe-balls {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  animation: orbitSpin 5s linear infinite;
+}
+
+.draw-globe.spinning .globe-balls {
+  animation: orbitSpin 0.6s linear infinite;
+}
+
+.ball {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffffff 0%, var(--cbf-yellow) 35%, #d9ad00 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.ball.b1 { top: 10%; left: 40%; }
+.ball.b2 { top: 24%; left: 72%; background: radial-gradient(circle at 30% 30%, #fff, var(--cbf-blue)); }
+.ball.b3 { top: 55%; left: 76%; }
+.ball.b4 { top: 75%; left: 48%; background: radial-gradient(circle at 30% 30%, #fff, var(--cbf-green)); }
+.ball.b5 { top: 68%; left: 16%; }
+.ball.b6 { top: 38%; left: 10%; background: radial-gradient(circle at 30% 30%, #fff, var(--cbf-blue)); }
+.ball.b7 { top: 42%; left: 44%; background: radial-gradient(circle at 30% 30%, #fff, var(--cbf-green)); }
+.ball.b8 { top: 22%; left: 22%; }
+
+.globe-shine {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 22px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+
+.globe-base {
+  width: 46px;
+  height: 10px;
+  background-color: var(--cbf-navy);
+  border-radius: 0 0 6px 6px;
+  margin-top: -2px;
+  border-top: 2.5px solid var(--cbf-yellow);
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.stage-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 12px 26px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-primary {
+  background-color: var(--cbf-blue);
+  color: var(--white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #0025bd;
+  transform: translateY(-1px);
+}
+
+.btn-green {
+  background-color: var(--cbf-green);
+  color: var(--white);
+}
+
+.btn-green:hover:not(:disabled) {
+  background-color: #1b963f;
+  transform: translateY(-1px);
+}
+
+.btn-finish {
+  background-color: var(--cbf-navy);
+  color: var(--cbf-yellow);
+}
+
+.btn-finish:hover:not(:disabled) {
+  background-color: var(--cbf-blue);
+  color: var(--white);
+}
+
+.paper-box {
+  height: 86px;
+  background-color: #f8fbff;
+  border: 1.5px dashed #cfdcf0;
+  border-radius: 12px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.paper-box.revealed {
+  background-color: var(--white);
+  border: 2px solid var(--cbf-blue);
+}
+
+.paper-waiting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.paper-waiting p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.cbf-green-tag {
+  display: inline-block;
+  background-color: var(--cbf-green);
+  color: var(--white);
+  padding: 3px 12px;
+  border-radius: 4px;
+  transform: skewX(-16deg);
+  flex-shrink: 0;
+}
+
+.cbf-green-tag span {
+  display: inline-block;
+  transform: skewX(16deg);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.paper-unfolding {
+  width: 100%;
+}
+
+.paper-sheet {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.paper-unfolding.animating .paper-sheet {
+  animation: unfoldPaper 5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes unfoldPaper {
+  0%   { transform: scaleY(0.15) scaleX(0.65); opacity: 0.3; }
+  40%  { transform: scaleY(0.55) scaleX(0.88); opacity: 0.8; }
+  100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+}
+
+.paper-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 210px;
+  flex: 1;
+  max-width: 300px;
+}
+
+.paper-status-text {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cbf-blue);
+  text-transform: uppercase;
+}
+
+.paper-progress-bar {
+  width: 100%;
+  height: 5px;
+  background-color: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.paper-progress-fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--cbf-green);
+  transition: width 0.1s linear;
+}
+
+.paper-club-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: fadePop 0.3s ease forwards;
+}
+
+.revealed-shield {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.revealed-shield img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.revealed-shield .pot-shield-fallback {
+  width: 44px;
+  height: 44px;
+  font-size: 0.92rem;
+}
+
+.revealed-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.revealed-pot {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cbf-green);
+}
+
+.revealed-name {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.65rem;
+  color: var(--cbf-blue);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+@keyframes fadePop {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* =========================================================
+   PARTE DE BAIXO: DUAS COLUNAS SIMÉTRICAS (MAIS LARGAS)
+   ========================================================= */
+.draw-columns {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 410px 1fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.pot-sidebar {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pot-tabs {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.pot-tab {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 0.95rem;
+  padding: 7px 0;
+  border-radius: 9px;
+  border: 1.5px solid var(--border-light);
+  background-color: var(--white);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.pot-tab.active {
+  background-color: var(--cbf-blue);
+  border-color: var(--cbf-blue);
+  color: var(--white);
+}
+
+.pot-tab.completed {
+  background-color: #ecfdf5;
+  border-color: var(--cbf-green);
+  color: var(--cbf-green);
+}
+
+.pot-tab.locked {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pot-highlight-panel {
+  flex: 1;
+  min-height: 0;
+  background-color: var(--cbf-blue);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 2px solid #0026cc;
+}
+
+.pot-panel-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.pot-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.pot-eyebrow {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cbf-yellow);
+}
+
+.pot-panel-title {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.45rem;
+  color: var(--white);
+  line-height: 1;
+}
+
+.pot-panel-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--white);
+  background-color: rgba(255, 255, 255, 0.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.pot-cards-list {
+  flex: 1;
+  min-height: 0;
+  list-style: none;
+  display: grid;
+  grid-template-rows: repeat(10, 1fr);
+  gap: 5px;
+}
+
+.pot-team-card {
+  position: relative;
+  min-height: 0;
+  background-color: var(--white);
+  border-radius: 8px;
+  padding: 0 16px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.22s ease;
+}
+
+.pot-team-card::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: 0;
+  width: 3.5px;
+  background-color: var(--cbf-green-light);
+  border-radius: 3px 0 0 3px;
+}
+
+.pot-team-card.drawing-now {
+  box-shadow: 0 0 0 2.5px var(--cbf-yellow);
+}
+
+.pot-team-card.drawn {
+  background-color: #cbd5e1;
+  opacity: 0.62;
+}
+
+.pot-team-card.drawn::after {
+  background-color: #94a3b8;
+}
+
+.pot-team-card.drawn img {
+  filter: grayscale(100%);
+}
+
+.pot-team-card.drawn .pot-team-label {
+  color: #475569;
+  text-decoration: line-through;
+}
+
+.pot-team-shield {
+  width: clamp(22px, 2.8vh, 28px);
+  height: clamp(22px, 2.8vh, 28px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pot-team-shield img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.pot-shield-fallback {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--cbf-blue-soft);
+  border: 1px solid #d5e1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 0.62rem;
+  color: var(--cbf-blue);
+}
+
+.pot-team-label {
+  font-size: clamp(0.76rem, 1.5vh, 0.88rem);
+  font-weight: 500;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   DIREITA: 16 SLOTS SIMÉTRICOS
+   ========================================================= */
+.fixtures-card {
+  height: 100%;
+  min-height: 0;
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 12px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fixtures-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.fixtures-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fixtures-title {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.3rem;
+  color: var(--cbf-blue);
+  letter-spacing: 0.03em;
+}
+
+.fixtures-count {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--cbf-navy);
+  background-color: var(--cbf-blue-soft);
+  padding: 3px 12px;
+  border-radius: 999px;
+}
+
+.fixtures-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slots-vertical-list {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(16, 1fr);
+  gap: 3px;
+}
+
+.fixture-slot {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 30px 72px 1fr 36px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1px solid var(--border-light);
+  background-color: #fafcff;
+  transition: all 0.2s ease;
+}
+
+.fixture-slot.filled {
+  background-color: var(--white);
+  border-color: #d6e2f5;
+  animation: fadePop 0.25s ease forwards;
+}
+
+.fixture-slot.inherited {
+  border-left: 3.5px solid var(--cbf-yellow);
+}
+
+.fixture-slot.newly-drawn {
+  border-left: 3.5px solid var(--cbf-green);
+}
+
+.slot-index {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: clamp(0.76rem, 1.45vh, 0.92rem);
+  color: var(--text-muted);
+}
+
+.slot-pot-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background-color: var(--cbf-blue-soft);
+  color: var(--cbf-blue);
+}
+
+.slot-opponent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.slot-placeholder {
+  font-size: clamp(0.7rem, 1.35vh, 0.78rem);
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.slot-opp-shield {
+  width: clamp(19px, 2.3vh, 24px);
+  height: clamp(19px, 2.3vh, 24px);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slot-opp-shield img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.slot-opp-name {
+  font-size: clamp(0.74rem, 1.45vh, 0.85rem);
+  font-weight: 600;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge-cf {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 0.8rem;
+  width: 28px;
+  height: clamp(18px, 2.3vh, 23px);
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+}
+
+.badge-c {
+  background-color: var(--cbf-green);
+  color: var(--white);
+}
+
+.badge-f {
+  background-color: var(--cbf-blue);
+  color: var(--white);
+}
+
+@media (max-width: 1120px) {
+  .draw-columns {
+    grid-template-columns: 330px 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+  .stage-card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .draw-columns {
+    grid-template-columns: 1fr;
+  }
+  .pot-cards-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .pot-team-card {
+    padding: 8px 12px;
+  }
+  .slots-vertical-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .fixture-slot {
+    padding: 8px 12px;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 16px;
+  }
+  .cbf-brand-block {
+    margin-left: -16px;
+  }
+  .cbf-main-nav {
+    display: none;
+  }
+  .stage-left {
+    flex-direction: column;
+  }
+  .paper-box {
+    height: auto;
+    min-height: 80px;
+  }
+  .paper-sheet {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

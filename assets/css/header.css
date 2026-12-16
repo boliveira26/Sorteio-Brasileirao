@@ -1,0 +1,130 @@
+/* =========================================================
+   CABEÇALHO OFICIAL ÚNICO (TRAVADO EM TODAS AS PÁGINAS)
+   ========================================================= */
+.cbf-topbar {
+  background-color: #001164;
+  color: rgba(255, 255, 255, 0.88);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  height: 28px !important;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.cbf-navbar {
+  background-color: #0033ff;
+  font-family: 'Poppins', sans-serif;
+  height: 62px !important;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid #ffdf00;
+}
+
+.cbf-topbar .container,
+.cbf-navbar .container {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 32px !important;
+  margin: 0 !important;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cbf-brand-block {
+  position: relative;
+  height: 100%;
+  min-width: 112px;
+  background-color: #ffdf00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 28px 0 22px;
+  margin-left: -32px !important;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0% 100%);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.cbf-brand-block img {
+  height: 40px !important;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cbf-logo-fallback {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.25rem;
+  color: #001164;
+  letter-spacing: 0.05em;
+}
+
+.cbf-main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-right: auto;
+}
+
+.cbf-main-nav .nav-link {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+
+.cbf-main-nav .nav-link:hover,
+.cbf-main-nav .nav-link.active {
+  color: #ffdf00;
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar-pill {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 6px 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .cbf-topbar .container,
+  .cbf-navbar .container {
+    padding: 0 16px !important;
+  }
+  .cbf-brand-block {
+    margin-left: -16px !important;
+  }
+  .cbf-main-nav,
+  .navbar-pill {
+    display: none;
+  }
+}

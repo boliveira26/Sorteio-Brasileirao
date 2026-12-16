@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sorteio Oficial - Brasileirão 2027 | CBF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/sorteio.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+</head>
+<body>
+
+  <div class="cbf-topbar">
+    <div class="container topbar-inner">
+      <span>BRASILEIRÃO SÉRIE ÚNICA 2027</span>
+      <span>RANKING NACIONAL DOS CLUBES • CBF</span>
+    </div>
+  </div>
+
+  <header class="cbf-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="cbf-brand-block" title="Início">
+        <img src="assets/img/cbf.png" alt="CBF">
+      </a>
+
+      <nav class="cbf-main-nav">
+        <a href="index.html" class="nav-link">INÍCIO</a>
+        <a href="potes.html" class="nav-link">POTES</a>
+        <a href="sorteio.html" class="nav-link active">SORTEIO</a>
+        <a href="quadro.html" class="nav-link">QUADRO</a>
+        <a href="regulamento.html" class="nav-link">REGULAMENTO</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <button id="btnDrawAll" type="button" class="btn-fast-mini" title="Sortear todos os clubes restantes de uma vez">SORTEAR TUDO</button>
+        <button id="btnResetDraw" type="button" class="btn-reset-mini" title="Reiniciar Sorteio">REINICIAR</button>
+        <div class="navbar-pill">
+          <span id="totalProgressPill">0 / 40 SORTEADOS</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container draw-layout">
+    <section class="stage-card">
+      <div class="stage-left">
+        <div id="drawGlobe" class="draw-globe">
+          <div class="globe-glass">
+            <div class="globe-balls">
+              <span class="ball b1"></span>
+              <span class="ball b2"></span>
+              <span class="ball b3"></span>
+              <span class="ball b4"></span>
+              <span class="ball b5"></span>
+              <span class="ball b6"></span>
+              <span class="ball b7"></span>
+              <span class="ball b8"></span>
+            </div>
+            <div class="globe-shine"></div>
+          </div>
+          <div class="globe-base"></div>
+        </div>
+
+        <div class="stage-controls">
+          <button id="btnDrawClub" type="button" class="btn btn-primary">SORTEAR TIME</button>
+          <button id="btnDrawOpponents" type="button" class="btn btn-green hidden">SORTEAR ADVERSÁRIOS</button>
+          <button id="btnGenerateSchedule" type="button" class="btn btn-finish hidden">VER QUADRO GERAL →</button>
+        </div>
+      </div>
+
+      <div class="stage-right">
+        <div id="paperRevealBox" class="paper-box idle">
+          <div class="paper-waiting">
+            <span class="cbf-green-tag"><span>AGUARDANDO</span></span>
+            <p>Clique em <strong>Sortear Time</strong> para retirar uma bolinha do globo</p>
+          </div>
+
+          <div class="paper-unfolding hidden" id="paperUnfolding">
+            <div class="paper-sheet">
+              <div class="paper-meta-row">
+                <span id="paperCountdownText" class="paper-status-text">ABRINDO PAPEL... 5s</span>
+                <div class="paper-progress-bar">
+                  <div id="paperProgressFill" class="paper-progress-fill"></div>
+                </div>
+              </div>
+              <div id="paperRevealedClub" class="paper-club-content hidden">
+                <div id="revealedShieldBox" class="revealed-shield"></div>
+                <div class="revealed-info">
+                  <span id="revealedPotTag" class="revealed-pot">POTE 1</span>
+                  <h3 id="revealedName" class="revealed-name">CLUBE</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="draw-columns">
+      <aside class="pot-sidebar">
+        <div class="pot-tabs" id="potTabs">
+          <button type="button" class="pot-tab active" data-pot="1">P1</button>
+          <button type="button" class="pot-tab locked" data-pot="2" disabled>P2</button>
+          <button type="button" class="pot-tab locked" data-pot="3" disabled>P3</button>
+          <button type="button" class="pot-tab locked" data-pot="4" disabled>P4</button>
+        </div>
+
+        <section class="pot-highlight-panel">
+          <div class="pot-panel-header">
+            <div class="pot-title-wrap">
+              <span class="pot-eyebrow">EM SORTEIO</span>
+              <h2 id="activePotTitle" class="pot-panel-title">POTE 1</h2>
+            </div>
+            <span id="activePotCounter" class="pot-panel-badge">0 / 10</span>
+          </div>
+
+          <ul id="activePotList" class="pot-cards-list"></ul>
+        </section>
+      </aside>
+
+      <section class="fixtures-card">
+        <div class="fixtures-header">
+          <div class="fixtures-title-group">
+            <h3 class="fixtures-title">CONFRONTOS DO CLUBE</h3>
+            <span id="fixturesCountTag" class="fixtures-count">0 / 16 DEFINIDOS</span>
+          </div>
+          <div class="fixtures-legend">
+            <span class="legend-item"><span class="badge-cf badge-c">C</span> CASA (8)</span>
+            <span class="legend-item"><span class="badge-cf badge-f">F</span> FORA (8)</span>
+          </div>
+        </div>
+
+        <div id="slotsContainer" class="slots-vertical-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/drawEngine.js"></script>
+  <script src="assets/js/sorteio.js"></script>
+</body>
+</html>

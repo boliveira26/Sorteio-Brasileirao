@@ -1,0 +1,384 @@
+/* =========================================================
+   PÁGINA DO JOGO: TRANSMISSÃO E DETALHES (PADRÃO CBF)
+   ========================================================= */
+.match-details-layout {
+  padding-top: 24px;
+  padding-bottom: 60px;
+  display: flex;
+  justify-content: center;
+}
+
+.match-center-stage {
+  width: 100%;
+  max-width: 1080px;
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 17, 100, 0.06);
+  padding: 30px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.stage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background-color: #f1f5f9;
+  color: var(--text-muted);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+.btn-score-edit {
+  background-color: var(--cbf-blue);
+  color: var(--white);
+  border: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 5px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-score-edit:hover {
+  background-color: var(--cbf-green);
+}
+
+/* HERO DO PLACAR */
+.match-broadcast-hero {
+  background: radial-gradient(circle at 50% 20%, #002be6 0%, #00136b 100%);
+  border-radius: 16px;
+  padding: 34px 28px;
+  display: grid;
+  grid-template-columns: 1fr 180px 1fr;
+  align-items: center;
+  gap: 20px;
+  color: var(--white);
+  border-bottom: 4px solid var(--cbf-yellow);
+}
+
+.team-hero-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.hero-shield-wrap {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-shield-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.hero-team-name {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.hero-team-meta {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.06em;
+}
+
+/* PLACAR CENTRAL */
+.score-hero-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.score-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--cbf-yellow);
+}
+
+.score-x {
+  font-size: 1.6rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.score-subtext {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* FAIXA DE LOCAL & DATA */
+.match-info-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 14px;
+}
+
+.info-pill-item {
+  background-color: #fafcff;
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.info-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.info-pill-item strong {
+  font-size: 0.95rem;
+  color: var(--cbf-navy);
+}
+
+.item-stadium strong {
+  color: var(--cbf-blue);
+}
+
+/* ONDE ASSISTIR */
+.broadcast-channels-card {
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 18px 22px;
+  background-color: #fafcff;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.channels-title {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.25rem;
+  color: var(--cbf-navy);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.broadcast-pills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.channel-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.tag-globo      { background-color: #f97316; }
+.tag-sportv     { background-color: #0284c7; }
+.tag-premiere   { background-color: #15803d; }
+.tag-record     { background-color: #1e3a8a; }
+.tag-cazetv     { background-color: #eab308; color: #000; }
+.tag-prime      { background-color: #00a8e1; }
+.tag-indefinido { background-color: #94a3b8; }
+
+/* =========================================================
+   BLOCO: CRÔNICA DA PARTIDA (ESTILO GE.GLOBO / CBF)
+   ========================================================= */
+.chronicle-card {
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 24px 28px;
+  background-color: var(--white);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-left: 5px solid var(--cbf-green);
+}
+
+.chronicle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.chronicle-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.chronicle-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cbf-green);
+  text-transform: uppercase;
+}
+
+.chronicle-section-title {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.45rem;
+  color: var(--cbf-navy);
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.btn-chronicle-action {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  background-color: #eef3ff;
+  color: var(--cbf-blue);
+  border: 1.5px solid #d5e1ff;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-chronicle-action:hover {
+  background-color: var(--cbf-blue);
+  color: var(--white);
+  border-color: var(--cbf-blue);
+}
+
+/* ÁREA DE LEITURA DA CRÔNICA */
+.chronicle-view {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chronicle-headline {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
+}
+
+.chronicle-byline {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+
+.chronicle-content {
+  font-family: 'Merriweather', Georgia, serif;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: #334155;
+  white-space: pre-wrap; /* Mantém os parágrafos digitados */
+}
+
+.chronicle-placeholder {
+  color: #94a3b8;
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+/* ÁREA DO EDITOR */
+.chronicle-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 6px;
+}
+
+.chronicle-textarea {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-dark);
+  border: 1.5px solid var(--border-light);
+  border-radius: 8px;
+  padding: 12px 14px;
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.16s ease;
+}
+
+.chronicle-textarea:focus {
+  border-color: var(--cbf-blue);
+  box-shadow: 0 0 0 2px rgba(0, 51, 255, 0.12);
+}
+
+.editor-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-editor-cancel {
+  background: transparent;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.btn-editor-cancel:hover {
+  color: var(--text-dark);
+}
+
+.btn-editor-save {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  background-color: var(--cbf-green);
+  color: var(--white);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-editor-save:hover {
+  background-color: #1a943e;
+}

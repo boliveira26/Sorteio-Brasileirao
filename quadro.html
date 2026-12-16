@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quadro Geral de Confrontos - Brasileirão 2027 | CBF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/quadro.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+</head>
+<body>
+
+  <div class="cbf-topbar">
+    <div class="container topbar-inner">
+      <span>BRASILEIRÃO SÉRIE ÚNICA 2027</span>
+      <span>RANKING NACIONAL DOS CLUBES • CBF</span>
+    </div>
+  </div>
+
+  <header class="cbf-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="cbf-brand-block" title="Início">
+        <img src="assets/img/cbf.png" alt="CBF">
+      </a>
+
+      <nav class="cbf-main-nav">
+        <a href="index.html" class="nav-link">INÍCIO</a>
+        <a href="potes.html" class="nav-link">POTES</a>
+        <a href="sorteio.html" class="nav-link">SORTEIO</a>
+        <a href="quadro.html" class="nav-link active">QUADRO</a>
+        <a href="regulamento.html" class="nav-link">REGULAMENTO</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <button id="btnAutoComplete" type="button" class="btn-complete-mini hidden">COMPLETAR SORTEIO</button>
+        <div class="navbar-pill">
+          <span id="boardStatusPill">0 / 40 DEFINIDOS</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container quadro-layout">
+    <section class="quadro-controls">
+      <div class="controls-left">
+        <span class="cbf-green-tag"><span>FASE DE LIGA • QUADRO GERAL</span></span>
+        <h1 id="boardPotTitle" class="controls-title">CONFRONTOS DO POTE 1</h1>
+      </div>
+
+      <div class="controls-right">
+        <div class="pot-switcher">
+          <button id="btnPrevPot" type="button" class="arrow-btn" aria-label="Pote anterior">←</button>
+          <span id="potIndicatorText" class="pot-indicator">POTE 1 DE 4</span>
+          <button id="btnNextPot" type="button" class="arrow-btn" aria-label="Próximo pote">→</button>
+        </div>
+
+        <button id="btnGoToSchedule" type="button" class="btn-schedule hidden">
+          GERAR 16 RODADAS →
+        </button>
+      </div>
+    </section>
+
+    <section class="uefa-board" aria-label="Quadro de Confrontos do Pote">
+      <div class="board-head-pots">
+        <div class="col-club-head">CLUBE</div>
+        <div class="pot-group-head">POTE 1</div>
+        <div class="pot-group-head">POTE 2</div>
+        <div class="pot-group-head">POTE 3</div>
+        <div class="pot-group-head">POTE 4</div>
+      </div>
+
+      <div class="board-head-venues">
+        <div class="col-club-sub"></div>
+        <div class="venue-head"><span class="pill-venue pill-casa">CASA</span></div>
+        <div class="venue-head border-pot-end"><span class="pill-venue pill-fora">FORA</span></div>
+        <div class="venue-head"><span class="pill-venue pill-casa">CASA</span></div>
+        <div class="venue-head border-pot-end"><span class="pill-venue pill-fora">FORA</span></div>
+        <div class="venue-head"><span class="pill-venue pill-casa">CASA</span></div>
+        <div class="venue-head border-pot-end"><span class="pill-venue pill-fora">FORA</span></div>
+        <div class="venue-head"><span class="pill-venue pill-casa">CASA</span></div>
+        <div class="venue-head"><span class="pill-venue pill-fora">FORA</span></div>
+      </div>
+
+      <div id="boardRows" class="board-rows"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/drawEngine.js"></script>
+  <script src="assets/js/quadro.js"></script>
+</body>
+</html>

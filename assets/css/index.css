@@ -1,0 +1,449 @@
+/* =========================================================
+   FONTE OFICIAL CBF + SANS LIMPA
+   ========================================================= */
+@font-face {
+  font-family: 'Brasil2026';
+  src: url('../fonts/Brasil2026.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --white: #ffffff;
+  --cbf-navy: #001164;
+  --cbf-blue: #0033ff;
+  --cbf-yellow: #ffdf00;
+  --cbf-green: #22b14c;
+  --border-light: #e7edf6;
+  --text-dark: #1e293b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* =========================================================
+   1. BARRA MARINHO TOPO
+   ========================================================= */
+.cbf-topbar {
+  background-color: var(--cbf-navy);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  height: 28px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =========================================================
+   2. NAVBAR AZUL ELÉTRICO + BLOCO AMARELO CBF
+   ========================================================= */
+.cbf-navbar {
+  background-color: var(--cbf-blue);
+  height: 64px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cbf-brand-block {
+  position: relative;
+  height: 100%;
+  min-width: 110px;
+  background-color: var(--cbf-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 28px 0 20px;
+  margin-left: -28px;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0% 100%);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.cbf-brand-block img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cbf-logo-fallback {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.25rem;
+  color: var(--cbf-navy);
+  letter-spacing: 0.05em;
+}
+
+.cbf-main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-right: auto;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--cbf-yellow);
+}
+
+.navbar-pill {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+/* =========================================================
+   3. SUB-BARRA BRANCA
+   ========================================================= */
+.cbf-subnav {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 44px;
+}
+
+.subnav-link {
+  text-decoration: none;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+  transition: all 0.18s ease;
+}
+
+.subnav-link:hover {
+  color: var(--cbf-blue);
+}
+
+.subnav-link.active {
+  color: var(--cbf-navy);
+  border-bottom-color: var(--cbf-yellow);
+}
+
+/* =========================================================
+   4. CORPO CENTRAL SEM ROLAGEM
+   ========================================================= */
+.page-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 18px;
+  padding-bottom: 22px;
+}
+
+/* HERO CENTRALIZADO COM LOGO EM CIMA */
+.hero-section {
+  margin: auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.hero-logo-box {
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hero-logo-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.hero-logo-box .cbf-logo-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #cbd5e1;
+  border-radius: 14px;
+  color: var(--cbf-blue);
+  font-size: 1.05rem;
+}
+
+.hero-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.cbf-green-tag {
+  display: inline-block;
+  background-color: var(--cbf-green);
+  color: var(--white);
+  padding: 4px 14px;
+  border-radius: 4px;
+  transform: skewX(-16deg);
+  margin-bottom: 2px;
+}
+
+.cbf-green-tag span {
+  display: inline-block;
+  transform: skewX(16deg);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: clamp(2.8rem, 4.8vw, 4rem);
+  line-height: 0.95;
+  color: var(--cbf-blue);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.65rem;
+  line-height: 1;
+  color: var(--cbf-navy);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   5. ÁREA INFERIOR: BOTÕES COMPACTOS + 40 ESCUDOS (20x2)
+   ========================================================= */
+.bottom-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 13px 32px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  border: 1.5px solid transparent;
+}
+
+.btn-outline {
+  background-color: var(--white);
+  color: var(--cbf-navy);
+  border-color: #d6e0ef;
+}
+
+.btn-outline:hover {
+  border-color: var(--cbf-blue);
+  color: var(--cbf-blue);
+  background-color: #f8fbff;
+}
+
+.btn-primary {
+  background-color: var(--cbf-blue);
+  color: var(--white);
+  border-color: var(--cbf-blue);
+}
+
+.btn-primary:hover {
+  background-color: var(--cbf-green);
+  border-color: var(--cbf-green);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(34, 177, 76, 0.22);
+}
+
+/* FAIXA DOS 40 ESCUDOS EMBAIXO (SEM TEXTO) */
+.clubs-strip {
+  width: 100%;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+.clubs-grid {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 10px 8px;
+  align-items: center;
+  justify-items: center;
+}
+
+.club-badge-item {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeIn 0.35s ease forwards;
+  transition: transform 0.18s ease;
+}
+
+.club-badge-item:hover {
+  transform: scale(1.18);
+}
+
+.club-badge-item img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.club-shield-fallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: #eef3ff;
+  border: 1px solid #d5e1ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 0.68rem;
+  color: var(--cbf-blue);
+}
+
+/* =========================================================
+   ANIMAÇÕES & RESPONSIVO
+   ========================================================= */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-logo-box {
+    width: 125px;
+    height: 125px;
+  }
+  .clubs-grid {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 10px;
+  }
+  .club-badge-item {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow: auto;
+  }
+  .container {
+    padding: 0 16px;
+  }
+  .cbf-brand-block {
+    margin-left: -16px;
+  }
+  .cbf-main-nav,
+  .navbar-pill {
+    display: none;
+  }
+  .hero-actions {
+    width: 100%;
+  }
+  .btn {
+    flex: 1;
+    padding: 12px 16px;
+  }
+  .clubs-grid {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}

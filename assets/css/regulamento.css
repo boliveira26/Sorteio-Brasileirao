@@ -1,0 +1,546 @@
+/* =========================================================
+   FONTE OFICIAL CBF + SANS LIMPA
+   ========================================================= */
+@font-face {
+  font-family: 'Brasil2026';
+  src: url('../fonts/Brasil2026.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --white: #ffffff;
+  --cbf-navy: #001164;
+  --cbf-blue: #0033ff;
+  --cbf-blue-soft: #eef3ff;
+  --cbf-yellow: #ffdf00;
+  --cbf-green: #22b14c;
+  --border-light: #e7edf6;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--text-dark);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* =========================================================
+   NAVBAR OFICIAL CBF
+   ========================================================= */
+.cbf-topbar {
+  background-color: var(--cbf-navy);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  height: 28px;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-inner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cbf-navbar {
+  background-color: var(--cbf-blue);
+  height: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.navbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.cbf-brand-block {
+  position: relative;
+  height: 100%;
+  min-width: 110px;
+  background-color: var(--cbf-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 28px 0 20px;
+  margin-left: -28px;
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 0% 100%);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.cbf-brand-block img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cbf-logo-fallback {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.25rem;
+  color: var(--cbf-navy);
+}
+
+.cbf-main-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-right: auto;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--cbf-yellow);
+}
+
+.navbar-pill {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+.cbf-subnav {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.subnav-inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 46px;
+}
+
+.subnav-link {
+  text-decoration: none;
+  color: #334155;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 3px solid transparent;
+}
+
+.subnav-link:hover {
+  color: var(--cbf-blue);
+}
+
+.subnav-link.active {
+  color: var(--cbf-navy);
+  border-bottom-color: var(--cbf-yellow);
+}
+
+/* =========================================================
+   CABEÇALHO EDITORIAL (ESTILO PRINT 3)
+   ========================================================= */
+.reg-page {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+.reg-hero {
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.cbf-green-tag {
+  display: inline-block;
+  background-color: var(--cbf-green);
+  color: var(--white);
+  padding: 4px 14px;
+  border-radius: 4px;
+  transform: skewX(-16deg);
+}
+
+.cbf-green-tag span {
+  display: inline-block;
+  transform: skewX(16deg);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.reg-title {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  color: var(--cbf-blue);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.reg-lead {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 780px;
+}
+
+/* =========================================================
+   KPI STRIP
+   ========================================================= */
+.kpi-strip {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.kpi-card {
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: #fafcff;
+}
+
+.kpi-card.kpi-blue {
+  background-color: var(--cbf-blue);
+  border-color: var(--cbf-blue);
+}
+
+.kpi-num {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.85rem;
+  color: var(--cbf-blue);
+  line-height: 1;
+}
+
+.kpi-blue .kpi-num {
+  color: var(--cbf-yellow);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.kpi-blue .kpi-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-light);
+  margin: 34px 0;
+}
+
+/* =========================================================
+   SEÇÕES DO REGULAMENTO
+   ========================================================= */
+.reg-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-heading {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.55rem;
+  color: var(--cbf-blue);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.two-cols {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.info-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--cbf-blue);
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-card-accent {
+  border-top-color: var(--cbf-green);
+}
+
+.info-card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--cbf-blue);
+}
+
+.tag-green {
+  color: var(--cbf-green);
+}
+
+.info-card-header h3 {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.3rem;
+  color: var(--cbf-navy);
+}
+
+.reg-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reg-list li {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: #334155;
+  padding-left: 14px;
+  border-left: 2.5px solid var(--border-light);
+}
+
+.reg-list li strong {
+  color: var(--cbf-navy);
+}
+
+.reg-list code {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  background-color: var(--cbf-blue-soft);
+  color: var(--cbf-blue);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* =========================================================
+   ZONAS DE CLASSIFICAÇÃO
+   ========================================================= */
+.zones-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zone-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  align-items: center;
+  gap: 20px;
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 14px 20px;
+  border-left: 5px solid transparent;
+}
+
+.zone-g8  { border-left-color: var(--cbf-green); }
+.zone-g16 { border-left-color: var(--cbf-blue); }
+.zone-g24 { border-left-color: var(--cbf-yellow); }
+.zone-g32 { border-left-color: #64748b; }
+.zone-out { border-left-color: #ef4444; background-color: #fffafa; }
+
+.zone-pos {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.35rem;
+  color: var(--cbf-navy);
+}
+
+.zone-body h4 {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--cbf-navy);
+  margin-bottom: 2px;
+}
+
+.zone-body p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* =========================================================
+   FLUXO DO MATA-MATA
+   ========================================================= */
+.knockout-flow {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.ko-step {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ko-step.ko-final {
+  background-color: var(--cbf-blue);
+  border-color: var(--cbf-blue);
+  color: var(--white);
+}
+
+.ko-badge {
+  align-self: flex-start;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background-color: var(--cbf-blue-soft);
+  color: var(--cbf-blue);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.ko-badge.badge-gold {
+  background-color: var(--cbf-yellow);
+  color: var(--cbf-navy);
+}
+
+.ko-step h4 {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.15rem;
+  color: var(--cbf-navy);
+}
+
+.ko-final h4 {
+  color: var(--white);
+}
+
+.ko-step p {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.ko-final p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================================================
+   CRITÉRIOS DE DESEMPATE
+   ========================================================= */
+.tiebreakers-box {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.tie-item {
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+.tie-num {
+  font-family: 'Brasil2026', sans-serif;
+  font-size: 1.05rem;
+  color: var(--cbf-blue);
+  background-color: var(--cbf-blue-soft);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   RESPONSIVO
+   ========================================================= */
+@media (max-width: 1120px) {
+  .knockout-flow {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tiebreakers-box {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .kpi-strip,
+  .two-cols {
+    grid-template-columns: 1fr;
+  }
+  .zone-card {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 680px) {
+  .container {
+    padding: 0 16px;
+  }
+  .cbf-brand-block {
+    margin-left: -16px;
+  }
+  .cbf-main-nav,
+  .navbar-pill {
+    display: none;
+  }
+  .knockout-flow,
+  .tiebreakers-box {
+    grid-template-columns: 1fr;
+  }
+}

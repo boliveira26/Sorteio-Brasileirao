@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transmissão e Crônica - Brasileirão 2027 | CBF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/tabela.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/jogo.css">
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR FINA (MARINHO) -->
+  <div class="cbf-topbar">
+    <div class="container topbar-inner">
+      <span>BRASILEIRÃO SÉRIE ÚNICA 2027</span>
+      <span>DIRETORIA DE COMPETIÇÕES • CBF</span>
+    </div>
+  </div>
+
+  <!-- NAVBAR PRINCIPAL CBF -->
+  <header class="cbf-navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="cbf-brand-block" title="Início">
+        <img src="assets/img/cbf.png" alt="CBF">
+      </a>
+
+      <nav class="cbf-main-nav">
+        <a href="index.html" class="nav-link">INÍCIO</a>
+        <a href="potes.html" class="nav-link">POTES</a>
+        <a href="sorteio.html" class="nav-link">SORTEIO</a>
+        <a href="quadro.html" class="nav-link">QUADRO</a>
+        <a href="tabela.html" class="nav-link active">TABELA</a>
+        <a href="regulamento.html" class="nav-link">REGULAMENTO</a>
+      </nav>
+
+      <div class="navbar-actions">
+        <a href="tabela.html" class="btn-clean-mini" style="text-decoration:none;">← VOLTAR À TABELA</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PALCO DO JOGO / CRÔNICA -->
+  <main class="container match-details-layout">
+    
+    <div class="match-center-stage">
+      
+      <!-- CABEÇALHO DO JOGO -->
+      <div class="stage-topbar">
+        <span class="cbf-green-tag"><span id="matchRoundTag">FASE DE LIGA • 1ª RODADA</span></span>
+        <div class="topbar-right-actions">
+          <span id="matchStatusTag" class="badge-status">AGENDADO</span>
+          <button id="btnQuickEditScore" type="button" class="btn-score-edit" title="Alterar Placar">⚽ EDITAR PLACAR</button>
+        </div>
+      </div>
+
+      <!-- PLACAR GIGANTE DE TRANSMISSÃO -->
+      <div class="match-broadcast-hero">
+        <!-- Mandante -->
+        <div class="team-hero-box team-home">
+          <div class="hero-shield-wrap" id="homeShield"></div>
+          <h2 id="homeName" class="hero-team-name">MANDANTE</h2>
+          <span id="homeState" class="hero-team-meta">ESTADO</span>
+        </div>
+
+        <!-- Placar Central -->
+        <div class="score-hero-box">
+          <div class="score-display">
+            <span id="scoreHomeDisplay">-</span>
+            <span class="score-x">×</span>
+            <span id="scoreAwayDisplay">-</span>
+          </div>
+          <span class="score-subtext">PLACAR OFICIAL</span>
+        </div>
+
+        <!-- Visitante -->
+        <div class="team-hero-box team-away">
+          <div class="hero-shield-wrap" id="awayShield"></div>
+          <h2 id="awayName" class="hero-team-name">VISITANTE</h2>
+          <span id="awayState" class="hero-team-meta">ESTADO</span>
+        </div>
+      </div>
+
+      <!-- INFORMAÇÕES DO LOCAL & DATA -->
+      <div class="match-info-strip">
+        <div class="info-pill-item">
+          <span class="info-label">DATA & DIA</span>
+          <strong id="matchDateDisplay">SÁB 00/00/2027</strong>
+        </div>
+        <div class="info-pill-item">
+          <span class="info-label">HORÁRIO</span>
+          <strong id="matchTimeDisplay">00:00</strong>
+        </div>
+        <div class="info-pill-item item-stadium">
+          <span class="info-label">ESTÁDIO / LOCAL</span>
+          <strong id="matchStadiumDisplay">Estádio Oficial</strong>
+        </div>
+      </div>
+
+      <!-- BLOCO: ONDE ASSISTIR NA TV -->
+      <section class="broadcast-channels-card">
+        <h3 class="channels-title">ONDE ASSISTIR • TRANSMISSÃO OFICIAL</h3>
+        <div id="broadcastPillsList" class="broadcast-pills-list"></div>
+      </section>
+
+      <!-- =========================================================
+           NOVO BLOCO: CRÔNICA DA PARTIDA (TEXTO JORNALÍSTICO)
+           ========================================================= -->
+      <section class="chronicle-card">
+        <div class="chronicle-header">
+          <div class="chronicle-title-group">
+            <span class="chronicle-tag">COBERTURA OFICIAL</span>
+            <h3 class="chronicle-section-title">CRÔNICA DA PARTIDA</h3>
+          </div>
+          <button id="btnEditChronicle" type="button" class="btn-chronicle-action">✍️ ESCREVER CRÔNICA</button>
+        </div>
+
+        <!-- VISUALIZAÇÃO DA CRÔNICA PUBLICADA -->
+        <div id="chronicleViewArea" class="chronicle-view">
+          <h4 id="chronicleHeadline" class="chronicle-headline">Partida ainda não relatada</h4>
+          <span id="chronicleMetaTime" class="chronicle-byline">Ao término da simulação no PES, registre aqui o resumo dos acontecimentos do jogo.</span>
+          <div id="chronicleTextBody" class="chronicle-content">
+            <p class="chronicle-placeholder">Nenhuma crônica registrada para esta partida até o momento. Clique no botão acima para redigir o relato completo do confronto.</p>
+          </div>
+        </div>
+
+        <!-- FORMULÁRIO DE EDIÇÃO DA CRÔNICA (OCULTO POR PADRÃO) -->
+        <div id="chronicleEditArea" class="chronicle-editor hidden">
+          <div class="form-group">
+            <label for="inputChronicleHeadline">Título / Manchete da Crônica</label>
+            <input type="text" id="inputChronicleHeadline" class="modal-input" placeholder="Ex: Flamengo domina a etapa final e bate o Palmeiras no Maracanã">
+          </div>
+
+          <div class="form-group">
+            <label for="textChronicleContent">Texto da Crônica (Análise, gols, destaques do PES)</label>
+            <textarea id="textChronicleContent" class="chronicle-textarea" rows="8" placeholder="Escreva aqui como foi a partida no seu PES: quem jogou melhor, aos quantos minutos saíram os gols, defesas difíceis, cartões e o impacto na tabela..."></textarea>
+          </div>
+
+          <div class="editor-buttons">
+            <button id="btnCancelChronicle" type="button" class="btn-editor-cancel">CANCELAR</button>
+            <button id="btnSaveChronicle" type="button" class="btn-editor-save">PUBLICAR CRÔNICA</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="assets/js/jogo.js"></script>
+</body>
+</html>
