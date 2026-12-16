@@ -111,7 +111,10 @@ function loadOrGenerateSchedule() {
   localStorage.removeItem('brasileirao2027_schedule_v2');
 
   const saved = localStorage.getItem('brasileirao2027_schedule_v3');
-  if (saved) {
+  const savedDrawId = localStorage.getItem('brasileirao2027_schedule_draw_id');
+
+  // Só reaproveita a tabela se pertencer exatamente ao sorteio atual (drawId)
+  if (saved && savedDrawId && savedDrawId === drawEngine.drawId) {
     try {
       const parsed = JSON.parse(saved);
       if (parsed.length === 16 && parsed.every(r => r.matches && r.matches.length === 20)) {
@@ -130,6 +133,9 @@ function loadOrGenerateSchedule() {
 
 function saveSchedule() {
   localStorage.setItem('brasileirao2027_schedule_v3', JSON.stringify(schedule));
+  if (drawEngine && drawEngine.drawId) {
+    localStorage.setItem('brasileirao2027_schedule_draw_id', drawEngine.drawId);
+  }
 }
 
 function bindEvents() {

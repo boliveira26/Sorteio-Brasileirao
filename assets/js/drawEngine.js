@@ -1,17 +1,11 @@
-// drawEngine.js - Motor Matemático do Brasileirão 2027 (v3)
-// Regras garantidas:
-// 1) 4 jogos por pote (2 Casa 'C' + 2 Fora 'F') = 16 jogos por clube
-// 2) Times não-SP: máx 1 do próprio estado, máx 2 de qualquer outro estado não-SP, máx 5 de SP (e máx 2 de SP por pote)
-// 3) Times de SP: máx 3 jogos contra SP no total (COR, PAL, SAO e SAN jogam EXATAMENTE 1 clássico entre si)
-// 4) Times de SP vs outros estados: máx 2 de cada estado
-// 5) Clássicos obrigatórios garantidos: RJ(4), SP Big4(4), MG(2), PR(2), BA(2), CE(2), SC(2), RS(2)
-
+// drawEngine.js - Motor Matemático do Brasileirão 2027 (v3 - Sincronizado com ID do Sorteio)
 class BrasileiraoDrawEngine {
   constructor(teams) {
     this.teams = teams;
     this.teamById = new Map(teams.map(t => [t.id, t]));
     this.teamByShort = new Map(teams.map(t => [t.short, t]));
 
+    this.drawId = null;
     this.matches = [];
     this.drawnTeams = new Set();
     this.completedTeams = new Set();
@@ -33,6 +27,7 @@ class BrasileiraoDrawEngine {
     for (let attempt = 0; attempt < maxAttempts; attempt++) {
       const result = this.tryBuildValidGraph();
       if (result) {
+        this.drawId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
         this.matches = result.map((m, idx) => ({
           id: idx + 1,
           homeId: m.homeId,
@@ -41,6 +36,10 @@ class BrasileiraoDrawEngine {
           awayPot: this.teamById.get(m.awayId).pot,
           revealed: false
         }));
+
+        // Garante que qualquer tabela antiga seja invalidada
+        localStorage.removeItem('brasileirao2027_schedule_v3');
+        localStorage.removeItem('brasileirao2027_schedule_draw_id');
         return true;
       }
     }
@@ -92,9 +91,7 @@ class BrasileiraoDrawEngine {
       oppStateCount[last.awayId][hTeam.state]--;
     };
 
-    // =========================================================
     // ETAPA 1: CLÁSSICOS OBRIGATÓRIOS
-    // =========================================================
     const addMandatoryByShort = (sA, sB) => {
       const tA = this.teamByShort.get(sA);
       const tB = this.teamByShort.get(sB);
@@ -109,22 +106,17 @@ class BrasileiraoDrawEngine {
     addMandatoryByShort("CHA", "CRI");
     addMandatoryByShort("GRE", "INT");
 
-    // RJ (FLA, FLU, VAS + BOT)
     const rjP1 = this.shuffle(["FLA", "FLU", "VAS"]);
     addMandatoryByShort("BOT", rjP1[0]);
     addMandatoryByShort(rjP1[1], rjP1[2]);
 
-    // SP Big 4 (COR, PAL, SAO + SAN) -> 1 clássico só para cada
     const spP1 = this.shuffle(["COR", "PAL", "SAO"]);
     addMandatoryByShort("SAN", spP1[0]);
     addMandatoryByShort(spP1[1], spP1[2]);
 
-    // =========================================================
-    // ETAPA 2: FECHAR OS 16 CONFRONTOS INTERNOS DE SP (32 VAGAS)
-    // Como P1, P2 e P4 têm 3 SP e 7 não-SP, o time de 2 jogos SP fica no P3!
-    // =========================================================
+    // ETAPA 2: FECHAR OS 16 CONFRONTOS INTERNOS DE SP
     const spTeams = this.teams.filter(t => t.state === "SP");
-    const spPot3Teams = spTeams.filter(t => t.pot === 3); // NOV e BSP
+    const spPot3Teams = spTeams.filter(t => t.pot === 3);
     const twoGameSpTeam = spPot3Teams[Math.floor(Math.random() * spPot3Teams.length)];
 
     const spNeed = {};
@@ -137,16 +129,12 @@ class BrasileiraoDrawEngine {
       return null;
     }
 
-    // =========================================================
     // ETAPA 3: DISTRIBUIR OS 144 CONFRONTOS SP x NÃO-SP
-    // =========================================================
     if (!this.solveSpVsNonSp(spTeams, potHome, potAway, oppStateCount, playedSet, pairKey, addEdge, removeLastEdge, getStateCount)) {
       return null;
     }
 
-    // =========================================================
-    // ETAPA 4: COMPLETAR OS CONFRONTOS NÃO-SP x NÃO-SP (10 BLOCOS)
-    // =========================================================
+    // ETAPA 4: COMPLETAR OS CONFRONTOS NÃO-SP x NÃO-SP
     const canAddNonSpEdge = (homeId, awayId) => {
       if (homeId === awayId) return false;
       if (playedSet.has(pairKey(homeId, awayId))) return false;
@@ -224,11 +212,9 @@ class BrasileiraoDrawEngine {
   }
 
   solveSpVsNonSp(spTeams, potHome, potAway, oppStateCount, playedSet, pairKey, addEdge, removeLastEdge, getStateCount) {
-    // Calcula quantos jogos os paulistas do Pote q precisam contra os não-paulistas do Pote p
     for (let nonSpPot = 1; nonSpPot <= 4; nonSpPot++) {
       const nonSpList = this.teams.filter(t => t.pot === nonSpPot && t.state !== "SP");
 
-      // Total de jogos SP que cada time não-SP deste pote vai receber (5, exceto 1 time do P3 com 4)
       const rowTargets = {};
       let luckyFourId = null;
       if (nonSpPot === 3) {
@@ -238,7 +224,6 @@ class BrasileiraoDrawEngine {
         rowTargets[t.id] = (t.id === luckyFourId) ? 4 : 5;
       });
 
-      // Quantos jogos SP de cada pote q precisam cair neste pote p
       const colNeeds = {};
       for (let spPot = 1; spPot <= 4; spPot++) {
         const spsInQ = spTeams.filter(s => s.pot === spPot);
@@ -249,11 +234,9 @@ class BrasileiraoDrawEngine {
         colNeeds[spPot] = totalFromQ;
       }
 
-      // 1) Gera uma matriz de alocação válida: alloc[nonSpId][spPot] in {0,1,2}
       const alloc = this.allocateSpMatrixForPot(nonSpList, rowTargets, colNeeds);
       if (!alloc) return false;
 
-      // 2) Para cada pote q de SP, casa os times de SP com os times não-SP conforme alloc
       for (let spPot = 1; spPot <= 4; spPot++) {
         const spsInQ = spTeams.filter(s => s.pot === spPot);
         const spHomeSlots = [];
@@ -290,7 +273,6 @@ class BrasileiraoDrawEngine {
     let steps = 0;
     const MAX_STEPS = 2000;
 
-    // Backtracking nas células (u, q) com valor em {0, 1, 2}
     const pairs = [];
     this.shuffle(nonSpList).forEach(u => {
       this.shuffle([1, 2, 3, 4]).forEach(q => pairs.push([u.id, q]));
@@ -307,7 +289,6 @@ class BrasileiraoDrawEngine {
         return solveCell(idx + 1);
       }
 
-      // Calcula quantos slots de coluna e linha ainda restam após este índice
       let remRowSlotsForU = 0;
       let remColSlotsForQ = 0;
       for (let k = idx + 1; k < pairs.length; k++) {
@@ -339,7 +320,6 @@ class BrasileiraoDrawEngine {
   }
 
   matchSpBlock(spHomeSlots, spAwaySlots, nonSpList, nonSpNeedCount, potHome, potAway, playedSet, pairKey, addEdge, removeLastEdge) {
-    // Junta todos os slots de SP (com sua direção fixa) e casa com não-SP
     const slots = [
       ...spHomeSlots.map(sp => ({ sp, isSpHome: true })),
       ...spAwaySlots.map(sp => ({ sp, isSpHome: false }))
@@ -475,7 +455,11 @@ class BrasileiraoDrawEngine {
   }
 
   saveState(selectedTeamId) {
+    if (!this.drawId) {
+      this.drawId = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+    }
     const payload = {
+      drawId: this.drawId,
       matches: this.matches,
       drawnTeams: Array.from(this.drawnTeams),
       completedTeams: Array.from(this.completedTeams),
@@ -493,6 +477,7 @@ class BrasileiraoDrawEngine {
     try {
       const data = JSON.parse(raw);
       if (!data.matches || data.matches.length !== 320) return null;
+      this.drawId = data.drawId || 'legacy';
       this.matches = data.matches;
       this.drawnTeams = new Set(data.drawnTeams || []);
       this.completedTeams = new Set(data.completedTeams || []);
@@ -505,5 +490,9 @@ class BrasileiraoDrawEngine {
 
   clearState() {
     localStorage.removeItem('brasileirao2027_draw_v3');
+    localStorage.removeItem('brasileirao2027_schedule_v1');
+    localStorage.removeItem('brasileirao2027_schedule_v2');
+    localStorage.removeItem('brasileirao2027_schedule_v3');
+    localStorage.removeItem('brasileirao2027_schedule_draw_id');
   }
 }
