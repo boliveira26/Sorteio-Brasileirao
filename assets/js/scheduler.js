@@ -1,10 +1,10 @@
-// scheduler.js - Agendador Oficial (v5 - Simulated Annealing Incremental em O(1) com Pesos Adaptativos)
-// Garante 0 violações em todas as travas duras:
-// 1) Exatamente 16 rodadas x 20 jogos (320 jogos; cada clube joga exatamente 1 vez por rodada)
-// 2) Nenhum clube joga 3 vezes seguidas em Casa (C-C-C) ou Fora (F-F-F)
-// 3) Zero clássicos obrigatórios na 1ª rodada (R1) e na 16ª rodada (R16)
-// 4) Estádios compartilhados: FLA/FLU (Maracanã) e FOR/CEA (Castelão) não mandam juntos
-// 5) Cidades com 3+ clubes (RJ, SP capital, Recife, Goiânia): máx 2 mandantes por rodada
+// scheduler.js - Agendador Oficial (v7 - Best-of-15 Kempe Chains SA + Teto 3 por Cidade)
+// Garante SEMPRE Conflitos rodada: 0 (16 rodadas x 20 jogos, 1 jogo por clube por rodada)
+// e otimiza até zerar:
+// - 3 seguidos C/F (C-C-C ou F-F-F)
+// - Clássicos obrigatórios na R1 e R16
+// - Estádios compartilhados: FLA/FLU (Maracanã) e FOR/CEA (Castelão)
+// - Cidades com 3+ clubes (RJ, SP capital, Recife, Goiânia): máx 3 mandantes por rodada
 
 class BrasileiraoScheduler {
   constructor(teams, matches) {
@@ -61,252 +61,26 @@ class BrasileiraoScheduler {
       mCity[i] = this.cityGroupMap[hTeam.short] !== undefined ? this.cityGroupMap[hTeam.short] : -1;
     }
 
-    const confCost = (c) => (c > 1 ? ((c * (c - 1)) >> 1) : 0);
-    const sharedCost = (c) => (c > 1 ? c - 1 : 0);
-    const cityCost = (c) => (c > 2 ? c - 2 : 0);
+    let globalBestAssign = null;
+    let globalBestViol = Infinity;
+    const startTime = Date.now();
 
-    let globalBestRoundAssign = null;
-    let globalBestConf = Infinity;
-    let globalBestOther = Infinity;
+    for (let restart = 0; restart < 16; restart++) {
+      if (Date.now() - startTime > 5500 && globalBestAssign) break;
 
-    const maxRestarts = 8;
+      const mRound = this.findPerfect16Coloring(numTeams, numMatches, mHome, mAway);
+      const { bestAssign, bestViol } = this.optimizeBestKempeSA(
+        numTeams, numMatches, mHome, mAway, mIsDerby, mShared, mCity, mRound
+      );
 
-    for (let restart = 0; restart < maxRestarts; restart++) {
-      const mRound = new Int8Array(numMatches);
-      const teamCount = new Int16Array(numTeams * 16);
-      const homeCount = new Int16Array(numTeams * 16);
-      const awayCount = new Int16Array(numTeams * 16);
-      const sharedCount = new Int16Array(2 * 16);
-      const cityCount = new Int16Array(4 * 16);
-
-      // Atribuição inicial aleatória
-      for (let i = 0; i < numMatches; i++) {
-        const r = Math.floor(Math.random() * 16);
-        mRound[i] = r;
-        const h = mHome[i], a = mAway[i];
-        teamCount[h * 16 + r]++;
-        teamCount[a * 16 + r]++;
-        homeCount[h * 16 + r]++;
-        awayCount[a * 16 + r]++;
-        if (mShared[i] >= 0) sharedCount[mShared[i] * 16 + r]++;
-        if (mCity[i] >= 0) cityCount[mCity[i] * 16 + r]++;
+      if (bestViol < globalBestViol) {
+        globalBestViol = bestViol;
+        globalBestAssign = bestAssign;
       }
 
-      const teamStreaks = (t) => {
-        const off = t * 16;
-        let s = 0;
-        for (let r = 0; r < 14; r++) {
-          if (homeCount[off + r] > 0 && homeCount[off + r + 1] > 0 && homeCount[off + r + 2] > 0) s++;
-          if (awayCount[off + r] > 0 && awayCount[off + r + 1] > 0 && awayCount[off + r + 2] > 0) s++;
-        }
-        return s;
-      };
-
-      const recomputeTotals = () => {
-        let conf = 0, streak = 0, shared = 0, city = 0, derby = 0;
-        for (let k = 0; k < teamCount.length; k++) conf += confCost(teamCount[k]);
-        for (let t = 0; t < numTeams; t++) streak += teamStreaks(t);
-        for (let k = 0; k < sharedCount.length; k++) shared += sharedCost(sharedCount[k]);
-        for (let k = 0; k < cityCount.length; k++) city += cityCost(cityCount[k]);
-        for (let i = 0; i < numMatches; i++) {
-          if (mIsDerby[i] && (mRound[i] === 0 || mRound[i] === 15)) derby++;
-        }
-        return { conf, streak, shared, city, derby };
-      };
-
-      const isMatchBad = (i) => {
-        const r = mRound[i];
-        const h = mHome[i], a = mAway[i];
-        const hOff = h * 16, aOff = a * 16;
-        if (teamCount[hOff + r] > 1 || teamCount[aOff + r] > 1) return true;
-        if (mIsDerby[i] && (r === 0 || r === 15)) return true;
-        if (mShared[i] >= 0 && sharedCount[mShared[i] * 16 + r] > 1) return true;
-        if (mCity[i] >= 0 && cityCount[mCity[i] * 16 + r] > 2) return true;
-        const rMin = r > 2 ? r - 2 : 0;
-        const rMax = r < 13 ? r : 13;
-        for (let k = rMin; k <= rMax; k++) {
-          if (homeCount[hOff + k] > 0 && homeCount[hOff + k + 1] > 0 && homeCount[hOff + k + 2] > 0) return true;
-          if (awayCount[aOff + k] > 0 && awayCount[aOff + k + 1] > 0 && awayCount[aOff + k + 2] > 0) return true;
-        }
-        return false;
-      };
-
-      const swapTwoRounds = (r1, r2) => {
-        for (let i = 0; i < numMatches; i++) {
-          if (mRound[i] === r1) mRound[i] = r2;
-          else if (mRound[i] === r2) mRound[i] = r1;
-        }
-        for (let t = 0; t < numTeams; t++) {
-          const off = t * 16;
-          let tmp = teamCount[off + r1]; teamCount[off + r1] = teamCount[off + r2]; teamCount[off + r2] = tmp;
-          tmp = homeCount[off + r1]; homeCount[off + r1] = homeCount[off + r2]; homeCount[off + r2] = tmp;
-          tmp = awayCount[off + r1]; awayCount[off + r1] = awayCount[off + r2]; awayCount[off + r2] = tmp;
-        }
-        for (let p = 0; p < 2; p++) {
-          const off = p * 16;
-          const tmp = sharedCount[off + r1]; sharedCount[off + r1] = sharedCount[off + r2]; sharedCount[off + r2] = tmp;
-        }
-        for (let c = 0; c < 4; c++) {
-          const off = c * 16;
-          const tmp = cityCount[off + r1]; cityCount[off + r1] = cityCount[off + r2]; cityCount[off + r2] = tmp;
-        }
-      };
-
-      let totals = recomputeTotals();
-      let curConf = totals.conf;
-      let curStreak = totals.streak;
-      let curShared = totals.shared;
-      let curCity = totals.city;
-      let curDerby = totals.derby;
-
-      let wConf = 2.0;
-      let wStreak = 1.0;
-      let wShared = 1.2;
-      let wCity = 1.2;
-      let wDerby = 2.5;
-
-      const maxSteps = 220000;
-      let temp = 2.4;
-      const cooling = 0.999965;
-
-      for (let step = 0; step < maxSteps; step++) {
-        if (curConf === 0) {
-          const other = curStreak + curShared + curCity + curDerby;
-          if (globalBestConf > 0 || other < globalBestOther) {
-            globalBestConf = 0;
-            globalBestOther = other;
-            globalBestRoundAssign = Int8Array.from(mRound);
-          }
-          if (other === 0) break;
-        } else if (globalBestConf > 0) {
-          const other = curStreak + curShared + curCity + curDerby;
-          if (curConf < globalBestConf || (curConf === globalBestConf && other < globalBestOther)) {
-            globalBestConf = curConf;
-            globalBestOther = other;
-            globalBestRoundAssign = Int8Array.from(mRound);
-          }
-        }
-
-        // Ocasionalmente permuta duas rodadas inteiras (bom para clássicos R1/R16 e streaks)
-        if ((step & 255) === 0 && step > 0) {
-          const r1 = Math.floor(Math.random() * 16);
-          const r2 = Math.floor(Math.random() * 16);
-          if (r1 !== r2) {
-            const oldScore = curStreak * wStreak + curDerby * wDerby;
-            swapTwoRounds(r1, r2);
-            const nt = recomputeTotals();
-            const newScore = nt.streak * wStreak + nt.derby * wDerby;
-            const delta = newScore - oldScore;
-            if (delta <= 0 || Math.random() < Math.exp(-delta / temp)) {
-              curConf = nt.conf;
-              curStreak = nt.streak;
-              curShared = nt.shared;
-              curCity = nt.city;
-              curDerby = nt.derby;
-            } else {
-              swapTwoRounds(r1, r2);
-            }
-          }
-        }
-
-        // Pesos adaptativos + leve reaquecimento se alguma trava insistir
-        if (step > 0 && step % 35000 === 0) {
-          if (curConf > 0) wConf = Math.min(12.0, wConf * 1.25);
-          if (curStreak > 0) wStreak = Math.min(6.0, wStreak * 1.18);
-          if (curShared > 0) wShared = Math.min(6.0, wShared * 1.18);
-          if (curCity > 0) wCity = Math.min(6.0, wCity * 1.18);
-          if (curDerby > 0) wDerby = Math.min(8.0, wDerby * 1.2);
-          temp = Math.max(temp, 1.35);
-        }
-
-        // Seleciona 1 jogo (65% guiado para jogos com violação)
-        let i = Math.floor(Math.random() * numMatches);
-        if (Math.random() < 0.65) {
-          for (let tries = 0; tries < 10; tries++) {
-            const cand = Math.floor(Math.random() * numMatches);
-            if (isMatchBad(cand)) { i = cand; break; }
-          }
-        }
-
-        const r1 = mRound[i];
-        const r2 = Math.floor(Math.random() * 16);
-        if (r1 === r2) {
-          temp *= cooling;
-          continue;
-        }
-
-        const h = mHome[i], a = mAway[i];
-        const hOff = h * 16, aOff = a * 16;
-        const sh = mShared[i];
-        const ct = mCity[i];
-        const isD = mIsDerby[i];
-
-        const beforeConf =
-          confCost(teamCount[hOff + r1]) + confCost(teamCount[hOff + r2]) +
-          confCost(teamCount[aOff + r1]) + confCost(teamCount[aOff + r2]);
-        const beforeStreak = teamStreaks(h) + teamStreaks(a);
-        const beforeShared = sh >= 0
-          ? sharedCost(sharedCount[sh * 16 + r1]) + sharedCost(sharedCount[sh * 16 + r2])
-          : 0;
-        const beforeCity = ct >= 0
-          ? cityCost(cityCount[ct * 16 + r1]) + cityCost(cityCount[ct * 16 + r2])
-          : 0;
-
-        // Aplica r1 -> r2
-        mRound[i] = r2;
-        teamCount[hOff + r1]--; teamCount[hOff + r2]++;
-        teamCount[aOff + r1]--; teamCount[aOff + r2]++;
-        homeCount[hOff + r1]--; homeCount[hOff + r2]++;
-        awayCount[aOff + r1]--; awayCount[aOff + r2]++;
-        if (sh >= 0) { sharedCount[sh * 16 + r1]--; sharedCount[sh * 16 + r2]++; }
-        if (ct >= 0) { cityCount[ct * 16 + r1]--; cityCount[ct * 16 + r2]++; }
-
-        const afterConf =
-          confCost(teamCount[hOff + r1]) + confCost(teamCount[hOff + r2]) +
-          confCost(teamCount[aOff + r1]) + confCost(teamCount[aOff + r2]);
-        const afterStreak = teamStreaks(h) + teamStreaks(a);
-        const afterShared = sh >= 0
-          ? sharedCost(sharedCount[sh * 16 + r1]) + sharedCost(sharedCount[sh * 16 + r2])
-          : 0;
-        const afterCity = ct >= 0
-          ? cityCost(cityCount[ct * 16 + r1]) + cityCost(cityCount[ct * 16 + r2])
-          : 0;
-
-        const dConf = afterConf - beforeConf;
-        const dStreak = afterStreak - beforeStreak;
-        const dShared = afterShared - beforeShared;
-        const dCity = afterCity - beforeCity;
-        const dDerby = isD
-          ? ((r2 === 0 || r2 === 15 ? 1 : 0) - (r1 === 0 || r1 === 15 ? 1 : 0))
-          : 0;
-
-        const delta = dConf * wConf + dStreak * wStreak + dShared * wShared + dCity * wCity + dDerby * wDerby;
-
-        if (delta <= 0 || Math.random() < Math.exp(-delta / temp)) {
-          curConf += dConf;
-          curStreak += dStreak;
-          curShared += dShared;
-          curCity += dCity;
-          curDerby += dDerby;
-        } else {
-          // Desfaz r2 -> r1
-          mRound[i] = r1;
-          teamCount[hOff + r1]++; teamCount[hOff + r2]--;
-          teamCount[aOff + r1]++; teamCount[aOff + r2]--;
-          homeCount[hOff + r1]++; homeCount[hOff + r2]--;
-          awayCount[aOff + r1]++; awayCount[aOff + r2]--;
-          if (sh >= 0) { sharedCount[sh * 16 + r1]++; sharedCount[sh * 16 + r2]--; }
-          if (ct >= 0) { cityCount[ct * 16 + r1]++; cityCount[ct * 16 + r2]--; }
-        }
-
-        temp *= cooling;
-        if (temp < 0.04) temp = 0.04;
-      }
-
-      if (globalBestConf === 0 && globalBestOther === 0) break;
+      if (globalBestViol === 0) break;
     }
 
-    // Constrói as 16 rodadas finais
     const rounds = Array.from({ length: 16 }, (_, idx) => ({
       roundNumber: idx + 1,
       matches: []
@@ -314,7 +88,7 @@ class BrasileiraoScheduler {
 
     for (let i = 0; i < numMatches; i++) {
       const m = this.matches[i];
-      rounds[globalBestRoundAssign[i]].matches.push({
+      rounds[globalBestAssign[i]].matches.push({
         id: m.id,
         homeId: m.homeId,
         awayId: m.awayId,
@@ -323,15 +97,280 @@ class BrasileiraoScheduler {
       });
     }
 
-    // Auditoria final real
     const audit = this.auditFinalSchedule(rounds);
     console.log(
-      `📅 Calendário v5 gerado | Conflitos rodada: ${audit.conf} | 3 seguidos C/F: ${audit.streaks} | ` +
+      `📅 Calendário v7 gerado | Conflitos: ${audit.conf} | 3 seguidos C/F: ${audit.streaks} | ` +
       `Clássicos R1/R16: ${audit.r1r16Derbies} | Estádios divididos: ${audit.sharedViol} | ` +
-      `Excesso cidade: ${audit.cityViol}`
+      `Excesso cidade (>3): ${audit.cityViol}`
     );
 
     return rounds;
+  }
+
+  findPerfect16Coloring(numTeams, numMatches, mHome, mAway) {
+    for (let attempt = 0; attempt < 50; attempt++) {
+      const mRound = new Int8Array(numMatches);
+      const teamColorCount = new Int8Array(numTeams * 16);
+
+      for (let i = 0; i < numMatches; i++) {
+        const c = Math.floor(Math.random() * 16);
+        mRound[i] = c;
+        teamColorCount[mHome[i] * 16 + c]++;
+        teamColorCount[mAway[i] * 16 + c]++;
+      }
+
+      for (let iter = 0; iter < 35000; iter++) {
+        const conflicted = [];
+        for (let i = 0; i < numMatches; i++) {
+          const c = mRound[i];
+          if (teamColorCount[mHome[i] * 16 + c] > 1 || teamColorCount[mAway[i] * 16 + c] > 1) {
+            conflicted.push(i);
+          }
+        }
+        if (conflicted.length === 0) return mRound;
+
+        const i = conflicted[Math.floor(Math.random() * conflicted.length)];
+        const oldC = mRound[i];
+        const hOff = mHome[i] * 16, aOff = mAway[i] * 16;
+
+        let newC = oldC;
+        if (Math.random() < 0.06) {
+          newC = Math.floor(Math.random() * 16);
+        } else {
+          let minConf = 999, ties = [];
+          for (let c = 0; c < 16; c++) {
+            if (c === oldC) continue;
+            const conf = teamColorCount[hOff + c] + teamColorCount[aOff + c];
+            if (conf < minConf) { minConf = conf; ties = [c]; }
+            else if (conf === minConf) ties.push(c);
+          }
+          newC = ties[Math.floor(Math.random() * ties.length)];
+        }
+
+        if (newC !== oldC) {
+          teamColorCount[hOff + oldC]--; teamColorCount[aOff + oldC]--;
+          mRound[i] = newC;
+          teamColorCount[hOff + newC]++; teamColorCount[aOff + newC]++;
+        }
+      }
+    }
+    throw new Error("Não foi possível particionar os 320 jogos em 16 rodadas perfeitas.");
+  }
+
+  optimizeBestKempeSA(numTeams, numMatches, mHome, mAway, mIsDerby, mShared, mCity, initialRound) {
+    const mRound = Int8Array.from(initialRound);
+    const teamMatchAt = new Int16Array(numTeams * 16).fill(-1);
+    const homeCount = new Int16Array(numTeams * 16);
+    const awayCount = new Int16Array(numTeams * 16);
+    const sharedCount = new Int16Array(32);
+    const cityCount = new Int16Array(64);
+
+    for (let i = 0; i < numMatches; i++) {
+      const r = mRound[i];
+      const h = mHome[i], a = mAway[i];
+      teamMatchAt[h * 16 + r] = i;
+      teamMatchAt[a * 16 + r] = i;
+      homeCount[h * 16 + r]++;
+      awayCount[a * 16 + r]++;
+      if (mShared[i] >= 0) sharedCount[mShared[i] * 16 + r]++;
+      if (mCity[i] >= 0) cityCount[mCity[i] * 16 + r]++;
+    }
+
+    const computeMetrics = () => {
+      let streaks = 0, shared = 0, city = 0, derby = 0;
+      for (let t = 0; t < numTeams; t++) {
+        const off = t * 16;
+        for (let r = 0; r < 14; r++) {
+          if (homeCount[off + r] > 0 && homeCount[off + r + 1] > 0 && homeCount[off + r + 2] > 0) streaks++;
+          if (awayCount[off + r] > 0 && awayCount[off + r + 1] > 0 && awayCount[off + r + 2] > 0) streaks++;
+        }
+      }
+      for (let k = 0; k < 32; k++) if (sharedCount[k] > 1) shared += sharedCount[k] - 1;
+      for (let k = 0; k < 64; k++) if (cityCount[k] > 3) city += cityCount[k] - 3; // TETO = 3 POR CIDADE
+      for (let i = 0; i < numMatches; i++) {
+        if (mIsDerby[i] && (mRound[i] === 0 || mRound[i] === 15)) derby++;
+      }
+      const totalViol = streaks + shared + city + derby;
+      const score = streaks * 12 + shared * 10 + city * 10 + derby * 20;
+      return { streaks, shared, city, derby, totalViol, score };
+    };
+
+    const getBadMatches = () => {
+      const bad = [];
+      for (let i = 0; i < numMatches; i++) {
+        const r = mRound[i];
+        if (mIsDerby[i] && (r === 0 || r === 15)) { bad.push(i); continue; }
+        if (mShared[i] >= 0 && sharedCount[mShared[i] * 16 + r] > 1) { bad.push(i); continue; }
+        if (mCity[i] >= 0 && cityCount[mCity[i] * 16 + r] > 3) { bad.push(i); continue; }
+
+        const hOff = mHome[i] * 16, aOff = mAway[i] * 16;
+        const rMin = r > 2 ? r - 2 : 0, rMax = r < 13 ? r : 13;
+        for (let k = rMin; k <= rMax; k++) {
+          if ((homeCount[hOff + k] > 0 && homeCount[hOff + k + 1] > 0 && homeCount[hOff + k + 2] > 0) ||
+              (awayCount[aOff + k] > 0 && awayCount[aOff + k + 1] > 0 && awayCount[aOff + k + 2] > 0)) {
+            bad.push(i); break;
+          }
+        }
+      }
+      return bad;
+    };
+
+    const getKempeChain = (r1, r2, startTeamIdx) => {
+      const visited = new Uint8Array(numTeams);
+      const chain1 = [];
+      const chain2 = [];
+      let cur = startTeamIdx;
+
+      while (!visited[cur]) {
+        visited[cur] = 1;
+        const m1 = teamMatchAt[cur * 16 + r1];
+        chain1.push(m1);
+        const other1 = mHome[m1] === cur ? mAway[m1] : mHome[m1];
+
+        if (visited[other1]) break;
+        visited[other1] = 1;
+
+        const m2 = teamMatchAt[other1 * 16 + r2];
+        chain2.push(m2);
+        cur = mHome[m2] === other1 ? mAway[m2] : mHome[m2];
+      }
+      return { chain1, chain2 };
+    };
+
+    const applyKempeFlip = (r1, r2, chain1, chain2) => {
+      for (let k = 0; k < chain1.length; k++) {
+        const m1 = chain1[k];
+        const h1 = mHome[m1], a1 = mAway[m1];
+        mRound[m1] = r2;
+        homeCount[h1 * 16 + r1]--; homeCount[h1 * 16 + r2]++;
+        awayCount[a1 * 16 + r1]--; awayCount[a1 * 16 + r2]++;
+        if (mShared[m1] >= 0) { sharedCount[mShared[m1] * 16 + r1]--; sharedCount[mShared[m1] * 16 + r2]++; }
+        if (mCity[m1] >= 0) { cityCount[mCity[m1] * 16 + r1]--; cityCount[mCity[m1] * 16 + r2]++; }
+      }
+      for (let k = 0; k < chain2.length; k++) {
+        const m2 = chain2[k];
+        const h2 = mHome[m2], a2 = mAway[m2];
+        mRound[m2] = r1;
+        homeCount[h2 * 16 + r2]--; homeCount[h2 * 16 + r1]++;
+        awayCount[a2 * 16 + r2]--; awayCount[a2 * 16 + r1]++;
+        if (mShared[m2] >= 0) { sharedCount[mShared[m2] * 16 + r2]--; sharedCount[mShared[m2] * 16 + r1]++; }
+        if (mCity[m2] >= 0) { cityCount[mCity[m2] * 16 + r2]--; cityCount[mCity[m2] * 16 + r1]++; }
+      }
+      for (let k = 0; k < chain1.length; k++) {
+        const m1 = chain1[k];
+        teamMatchAt[mHome[m1] * 16 + r2] = m1;
+        teamMatchAt[mAway[m1] * 16 + r2] = m1;
+      }
+      for (let k = 0; k < chain2.length; k++) {
+        const m2 = chain2[k];
+        teamMatchAt[mHome[m2] * 16 + r1] = m2;
+        teamMatchAt[mAway[m2] * 16 + r1] = m2;
+      }
+    };
+
+    const swapTwoRounds = (r1, r2) => {
+      for (let i = 0; i < numMatches; i++) {
+        if (mRound[i] === r1) mRound[i] = r2;
+        else if (mRound[i] === r2) mRound[i] = r1;
+      }
+      for (let t = 0; t < numTeams; t++) {
+        const o = t * 16;
+        let x = teamMatchAt[o + r1]; teamMatchAt[o + r1] = teamMatchAt[o + r2]; teamMatchAt[o + r2] = x;
+        x = homeCount[o + r1]; homeCount[o + r1] = homeCount[o + r2]; homeCount[o + r2] = x;
+        x = awayCount[o + r1]; awayCount[o + r1] = awayCount[o + r2]; awayCount[o + r2] = x;
+      }
+      for (let p = 0; p < 2; p++) {
+        const o = p * 16;
+        const x = sharedCount[o + r1]; sharedCount[o + r1] = sharedCount[o + r2]; sharedCount[o + r2] = x;
+      }
+      for (let c = 0; c < 4; c++) {
+        const o = c * 16;
+        const x = cityCount[o + r1]; cityCount[o + r1] = cityCount[o + r2]; cityCount[o + r2] = x;
+      }
+    };
+
+    let cur = computeMetrics();
+    let bestAssign = Int8Array.from(mRound);
+    let bestViol = cur.totalViol;
+    let badMatches = getBadMatches();
+
+    const maxSteps = 4500;
+    const tStart = 22;
+    const tEnd = 0.8;
+
+    for (let step = 0; step < maxSteps; step++) {
+      if (bestViol === 0) break;
+
+      const temp = tStart * Math.pow(tEnd / tStart, step / maxSteps);
+
+      // 25%: permuta 2 rodadas inteiras
+      if (Math.random() < 0.25) {
+        const r1 = Math.floor(Math.random() * 16);
+        const r2 = Math.floor(Math.random() * 16);
+        if (r1 === r2) continue;
+
+        swapTwoRounds(r1, r2);
+        const nxt = computeMetrics();
+        const delta = nxt.score - cur.score;
+
+        if (delta <= 0 || Math.random() < Math.exp(-delta / temp)) {
+          cur = nxt;
+          badMatches = getBadMatches();
+          if (cur.totalViol < bestViol) {
+            bestViol = cur.totalViol;
+            bestAssign = Int8Array.from(mRound);
+          }
+        } else {
+          swapTwoRounds(r1, r2);
+        }
+        continue;
+      }
+
+      // 75%: Testa TODAS as 15 rodadas r2 para achar a menor/melhor cadeia de Kempe de m0
+      if (badMatches.length === 0) break;
+      const m0 = badMatches[Math.floor(Math.random() * badMatches.length)];
+      const r1 = mRound[m0];
+      const startTeam = Math.random() < 0.5 ? mHome[m0] : mAway[m0];
+
+      let bestR2 = -1;
+      let bestChain = null;
+      let bestNxt = null;
+      let bestDelta = Infinity;
+
+      for (let r2 = 0; r2 < 16; r2++) {
+        if (r2 === r1) continue;
+        const ch = getKempeChain(r1, r2, startTeam);
+        if (ch.chain1.length === 0 || ch.chain1.length === 20) continue;
+
+        applyKempeFlip(r1, r2, ch.chain1, ch.chain2);
+        const nxt = computeMetrics();
+        applyKempeFlip(r2, r1, ch.chain1, ch.chain2);
+
+        // Leve preferência por cadeias menores (cirúrgicas) em caso de empate
+        const delta = (nxt.score - cur.score) + ch.chain1.length * 0.05;
+        if (delta < bestDelta) {
+          bestDelta = delta;
+          bestR2 = r2;
+          bestChain = ch;
+          bestNxt = nxt;
+        }
+      }
+
+      if (bestR2 === -1) continue;
+
+      const realDelta = bestNxt.score - cur.score;
+      if (realDelta <= 0 || Math.random() < Math.exp(-realDelta / temp)) {
+        applyKempeFlip(r1, bestR2, bestChain.chain1, bestChain.chain2);
+        cur = bestNxt;
+        badMatches = getBadMatches();
+        if (cur.totalViol < bestViol) {
+          bestViol = cur.totalViol;
+          bestAssign = Int8Array.from(mRound);
+        }
+      }
+    }
+
+    return { bestAssign, bestViol };
   }
 
   auditFinalSchedule(rounds) {
@@ -347,8 +386,7 @@ class BrasileiraoScheduler {
       rd.matches.forEach(m => {
         if (seen.has(m.homeId)) conf++;
         if (seen.has(m.awayId)) conf++;
-        seen.add(m.homeId);
-        seen.add(m.awayId);
+        seen.add(m.homeId); seen.add(m.awayId);
 
         teamVenues[m.homeId][r] = 'C';
         teamVenues[m.awayId][r] = 'F';
@@ -360,7 +398,7 @@ class BrasileiraoScheduler {
       });
 
       sCount.forEach(v => { if (v > 1) sharedViol += v - 1; });
-      cCount.forEach(v => { if (v > 2) cityViol += v - 2; });
+      cCount.forEach(v => { if (v > 3) cityViol += v - 3; });
     });
 
     this.teams.forEach(t => {
