@@ -1,11 +1,4 @@
 // scheduler.js - Agendador Oficial por Blocos de Potes (v8 - Modelo Determinístico)
-// Baseado no template de 16 rodadas que garante por construção:
-// 1) 16 rodadas x 20 jogos únicos (0 conflitos, 100% garantido)
-// 2) ZERO sequências de 3 seguidos (C-C-C ou F-F-F) nos 40 clubes
-// 3) ZERO clássicos obrigatórios na R1 e na R16 (P1 vs P3 e P2 vs P4)
-// 4) Máximo 3 mandantes por cidade (RJ <= 3, SP capital <= 3, Recife <= 2, Goiânia <= 2)
-// 5) FLA e FLU sempre inversos nas 4 rodadas internas (R2, R7, R10, R15)
-
 class BrasileiraoScheduler {
   constructor(teams, matches) {
     this.teams = teams;
@@ -24,9 +17,6 @@ class BrasileiraoScheduler {
   }
 
   generateSchedule() {
-    // Separa os 320 jogos em:
-    // - 12 blocos direcionados inter-potes: dir["pHome-pAway"] (20 jogos cada)
-    // - 4 blocos intra-potes: intra[p] (20 jogos cada)
     const dir = {};
     const intra = { 1: [], 2: [], 3: [], 4: [] };
 
@@ -43,7 +33,6 @@ class BrasileiraoScheduler {
       else dir[`${hp}-${ap}`].push(m);
     }
 
-    // Fatora cada bloco direcionado (grafo bipartido 2-regular) em 2 rodadas perfeitas de 10 jogos
     const d13 = this.splitDirectedInto2(dir['1-3'], true);
     const d31 = this.splitDirectedInto2(dir['3-1'], true);
     const d42 = this.splitDirectedInto2(dir['4-2'], true);
@@ -59,7 +48,6 @@ class BrasileiraoScheduler {
     const d34 = this.splitDirectedInto2(dir['3-4'], false);
     const d43 = this.splitDirectedInto2(dir['4-3'], false);
 
-    // Fatora os 4 blocos internos em 4 rodadas perfeitas de 5 jogos cada
     const flaId = this.idByShort.get('FLA');
     const fluId = this.idByShort.get('FLU');
     const i1 = this.splitIntraInto4(intra[1], flaId, fluId);
@@ -67,24 +55,23 @@ class BrasileiraoScheduler {
     const i3 = this.splitIntraInto4(intra[3], null, null);
     const i4 = this.splitIntraInto4(intra[4], null, null);
 
-    // Template oficial das 16 rodadas (elimina 100% dos 3 seguidos e garante R1/R16 sem clássicos)
     const roundsRaw = [
-      [...d13[0], ...d42[0]],                             // R1:  P1->P3 + P4->P2
-      [...i1[0], ...i2[0], ...i3[0], ...i4[0]],           // R2:  Intra 1
-      [...d31[0], ...d24[0]],                             // R3:  P3->P1 + P2->P4
-      [...d12[0], ...d43[0]],                             // R4:  P1->P2 + P4->P3
-      [...d14[0], ...d32[0]],                             // R5:  P1->P4 + P3->P2
-      [...d41[0], ...d23[0]],                             // R6:  P4->P1 + P2->P3
-      [...i1[1], ...i2[1], ...i3[1], ...i4[1]],           // R7:  Intra 2
-      [...d14[1], ...d32[1]],                             // R8:  P1->P4 + P3->P2
-      [...d41[1], ...d23[1]],                             // R9:  P4->P1 + P2->P3
-      [...i1[2], ...i2[2], ...i3[2], ...i4[2]],           // R10: Intra 3
-      [...d12[1], ...d34[0]],                             // R11: P1->P2 + P3->P4
-      [...d21[0], ...d43[1]],                             // R12: P2->P1 + P4->P3
-      [...d21[1], ...d34[1]],                             // R13: P2->P1 + P3->P4
-      [...d13[1], ...d42[1]],                             // R14: P1->P3 + P4->P2
-      [...i1[3], ...i2[3], ...i3[3], ...i4[3]],           // R15: Intra 4
-      [...d31[1], ...d24[1]]                              // R16: P3->P1 + P2->P4
+      [...d13[0], ...d42[0]],                             // R1
+      [...i1[0], ...i2[0], ...i3[0], ...i4[0]],           // R2
+      [...d31[0], ...d24[0]],                             // R3
+      [...d12[0], ...d43[0]],                             // R4
+      [...d14[0], ...d32[0]],                             // R5
+      [...d41[0], ...d23[0]],                             // R6
+      [...i1[1], ...i2[1], ...i3[1], ...i4[1]],           // R7
+      [...d14[1], ...d32[1]],                             // R8
+      [...d41[1], ...d23[1]],                             // R9
+      [...i1[2], ...i2[2], ...i3[2], ...i4[2]],           // R10
+      [...d12[1], ...d34[0]],                             // R11
+      [...d21[0], ...d43[1]],                             // R12
+      [...d21[1], ...d34[1]],                             // R13
+      [...d13[1], ...d42[1]],                             // R14
+      [...i1[3], ...i2[3], ...i3[3], ...i4[3]],           // R15
+      [...d31[1], ...d24[1]]                              // R16
     ];
 
     const rounds = roundsRaw.map((roundMatches, idx) => ({
@@ -102,7 +89,6 @@ class BrasileiraoScheduler {
     return rounds;
   }
 
-  // Decomposição exata por ciclos pares (Teorema de König) para grafos bipartidos 2-regulares
   splitDirectedInto2(edges20, avoidSameStateInFirst) {
     const outEdges = new Map();
     const inEdges = new Map();
@@ -121,7 +107,6 @@ class BrasileiraoScheduler {
     for (const startEdge of this.shuffle(edges20)) {
       if (visited.has(startEdge.id)) continue;
 
-      // Caminha pelo ciclo par alternando entre partA e partB
       const cycle = [];
       let curEdge = startEdge;
       let goingForward = true;
@@ -148,7 +133,6 @@ class BrasileiraoScheduler {
       });
     }
 
-    // Para P1vP3 e P2vP4, coloca na 1ª metade (usada em R1/R16) a divisão com menos estaduais opcionais
     if (avoidSameStateInFirst) {
       const countSame = (list) => list.filter(m =>
         this.teamById.get(m.homeId).state === this.teamById.get(m.awayId).state
@@ -159,7 +143,6 @@ class BrasileiraoScheduler {
     return [partA, partB];
   }
 
-  // Fatora 1 bloco interno (10 times, 20 jogos) em 4 rodadas perfeitas de 5 jogos
   splitIntraInto4(edges20, oppAId, oppBId) {
     const potTeams = Array.from(new Set(edges20.flatMap(e => [e.homeId, e.awayId])));
 

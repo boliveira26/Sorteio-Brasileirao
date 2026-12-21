@@ -12,7 +12,6 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR FINA (MARINHO) -->
   <div class="cbf-topbar">
     <div class="container topbar-inner">
       <span>BRASILEIRÃO SÉRIE ÚNICA 2027</span>
@@ -20,11 +19,10 @@
     </div>
   </div>
 
-  <!-- NAVBAR PRINCIPAL CBF -->
   <header class="cbf-navbar">
     <div class="container navbar-inner">
       <a href="index.html" class="cbf-brand-block" title="Início">
-        <img src="assets/img/cbf.png" alt="CBF">
+        <img src="https://assets.football-logos.cc/logos/brazil/700x700/brazil-national-team.caceec49.png" alt="CBF">
       </a>
 
       <nav class="cbf-main-nav">
@@ -45,10 +43,8 @@
     </div>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL (COM SCROLL NATURAL DA PÁGINA) -->
   <main class="container tabela-layout">
 
-    <!-- COLUNA DA ESQUERDA: 40 CLUBES NA TABELA GERAL -->
     <section class="standings-pane">
       <div class="pane-header">
         <div class="pane-title-group">
@@ -82,14 +78,11 @@
               <th class="th-num" title="Aproveitamento">%</th>
             </tr>
           </thead>
-          <tbody id="standingsBody">
-            <!-- 40 linhas geradas dinamicamente via JS -->
-          </tbody>
+          <tbody id="standingsBody"></tbody>
         </table>
       </div>
     </section>
 
-    <!-- COLUNA DA DIREITA: OS 20 JOGOS DA RODADA COM DESCRIÇÃO EM CIMA -->
     <section class="matches-pane">
       <div class="matches-header">
         <div class="round-nav">
@@ -108,15 +101,11 @@
         </div>
       </div>
 
-      <!-- 20 JOGOS ENCORPADOS (ORDENADOS CRONOLOGICAMENTE) -->
-      <div id="roundMatchesList" class="matches-grid-20">
-        <!-- Preenchido via JS -->
-      </div>
+      <div id="roundMatchesList" class="matches-grid-20"></div>
     </section>
 
   </main>
 
-  <!-- MODAL DE EDIÇÃO DE DATA, HORÁRIO E ESTÁDIO (PADRÃO CBF) -->
   <div id="matchEditModal" class="cbf-modal hidden">
     <div class="modal-backdrop"></div>
     <div class="modal-card">
@@ -129,19 +118,18 @@
       </div>
 
       <div class="modal-body">
-        <!-- DATA -->
         <div class="form-group">
           <label for="inputModalDate">Data / Dia da Semana</label>
-          <input type="text" id="inputModalDate" class="modal-input" placeholder="Ex: SÁB 15/05/2027">
+          <input type="text" id="inputModalDate" class="modal-input" placeholder="Ex: SÁB 09/01/2027">
           <div class="modal-shortcuts">
-            <button type="button" class="shortcut-btn" data-date="SÁB 00/00/2027">SÁBADO</button>
-            <button type="button" class="shortcut-btn" data-date="DOM 00/00/2027">DOMINGO</button>
-            <button type="button" class="shortcut-btn" data-date="QUA 00/00/2027">QUARTA</button>
-            <button type="button" class="shortcut-btn" data-date="QUI 00/00/2027">QUINTA</button>
+            <button type="button" class="shortcut-btn" data-date="SEX 08/01/2027">SEXTA</button>
+            <button type="button" class="shortcut-btn" data-date="SÁB 09/01/2027">SÁBADO</button>
+            <button type="button" class="shortcut-btn" data-date="DOM 10/01/2027">DOMINGO</button>
+            <button type="button" class="shortcut-btn" data-date="QUA 13/01/2027">QUARTA</button>
+            <button type="button" class="shortcut-btn" data-date="QUI 14/01/2027">QUINTA</button>
           </div>
         </div>
 
-        <!-- HORÁRIO -->
         <div class="form-group">
           <label for="inputModalTime">Horário de Início (TV)</label>
           <input type="text" id="inputModalTime" class="modal-input" placeholder="Ex: 16:00">
@@ -154,7 +142,6 @@
           </div>
         </div>
 
-        <!-- ESTÁDIO -->
         <div class="form-group">
           <label for="inputModalStadium">Estádio / Cidade</label>
           <input type="text" id="inputModalStadium" class="modal-input" placeholder="Ex: Maracanã (Rio de Janeiro)">

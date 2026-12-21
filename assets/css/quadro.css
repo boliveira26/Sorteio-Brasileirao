@@ -1,9 +1,6 @@
-/* =========================================================
-   FONTE OFICIAL CBF + SANS LIMPA
-   ========================================================= */
 @font-face {
   font-family: 'Brasil2026';
-  src: url('../fonts/Brasil2026.otf') format('opentype');
+  src: url('../../fonts/Brasil2026sportsfonts.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -51,99 +48,6 @@ body {
   padding: 0 28px;
 }
 
-/* =========================================================
-   NAVBAR OFICIAL CBF
-   ========================================================= */
-.cbf-topbar {
-  background-color: var(--cbf-navy);
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  height: 26px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-}
-
-.topbar-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.cbf-navbar {
-  background-color: var(--cbf-blue);
-  height: 58px;
-  flex-shrink: 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.navbar-inner {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-}
-
-.cbf-brand-block {
-  position: relative;
-  height: 100%;
-  min-width: 110px;
-  background-color: var(--cbf-yellow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 28px 0 20px;
-  margin-left: -28px;
-  clip-path: polygon(0 0, 100% 0, 82% 100%, 0% 100%);
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.cbf-brand-block img {
-  height: 38px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.cbf-logo-fallback {
-  font-family: 'Brasil2026', sans-serif;
-  font-size: 1.2rem;
-  color: var(--cbf-navy);
-}
-
-.cbf-main-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin-right: auto;
-}
-
-.nav-link {
-  text-decoration: none;
-  color: var(--white);
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: color 0.18s ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--cbf-yellow);
-}
-
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
 .btn-complete-mini {
   background-color: var(--cbf-yellow);
   border: none;
@@ -162,54 +66,6 @@ body {
   color: var(--white);
 }
 
-.navbar-pill {
-  background-color: rgba(255, 255, 255, 0.16);
-  color: var(--white);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  padding: 6px 14px;
-  border-radius: 999px;
-}
-
-.cbf-subnav {
-  background-color: var(--white);
-  border-bottom: 1px solid var(--border-light);
-  flex-shrink: 0;
-}
-
-.subnav-inner {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  height: 40px;
-}
-
-.subnav-link {
-  text-decoration: none;
-  color: #334155;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  height: 100%;
-  display: inline-flex;
-  align-items: center;
-  border-bottom: 3px solid transparent;
-}
-
-.subnav-link:hover {
-  color: var(--cbf-blue);
-}
-
-.subnav-link.active {
-  color: var(--cbf-navy);
-  border-bottom-color: var(--cbf-yellow);
-}
-
-/* =========================================================
-   CORPO DO QUADRO (100VH SEM SCROLL - TELA LARGA)
-   ========================================================= */
 .quadro-layout {
   flex: 1;
   min-height: 0;
@@ -329,9 +185,6 @@ body {
   transform: translateY(-1px);
 }
 
-/* =========================================================
-   TELÃO AZUL ROYAL CBF (COLUNA DO CLUBE LARGA)
-   ========================================================= */
 .uefa-board {
   flex: 1;
   min-height: 0;
@@ -539,46 +392,18 @@ body {
 }
 
 @media (max-width: 1400px) {
-  .board-head-pots {
-    grid-template-columns: 275px repeat(4, 1fr);
-  }
-  .board-head-venues,
-  .board-row {
-    grid-template-columns: 275px repeat(8, 1fr);
-  }
-  .row-opps-cell {
-    gap: 8px;
-  }
+  .board-head-pots { grid-template-columns: 275px repeat(4, 1fr); }
+  .board-head-venues, .board-row { grid-template-columns: 275px repeat(8, 1fr); }
+  .row-opps-cell { gap: 8px; }
 }
 
 @media (max-width: 1100px) {
-  body {
-    height: auto;
-    min-height: 100vh;
-    overflow: auto;
-  }
-  .uefa-board {
-    overflow-x: auto;
-  }
-  .board-head-pots,
-  .board-head-venues,
-  .board-row {
-    min-width: 1120px;
-  }
+  body { height: auto; min-height: 100vh; overflow: auto; }
+  .uefa-board { overflow-x: auto; }
+  .board-head-pots, .board-head-venues, .board-row { min-width: 1120px; }
 }
 
 @media (max-width: 680px) {
-  .container {
-    padding: 0 16px;
-  }
-  .cbf-brand-block {
-    margin-left: -16px;
-  }
-  .cbf-main-nav {
-    display: none;
-  }
-  .quadro-controls {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+  .container { padding: 0 16px; }
+  .quadro-controls { flex-direction: column; align-items: flex-start; }
 }

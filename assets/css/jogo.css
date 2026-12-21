@@ -1,6 +1,3 @@
-/* =========================================================
-   PÁGINA DO JOGO: TRANSMISSÃO E DETALHES (PADRÃO CBF)
-   ========================================================= */
 .match-details-layout {
   padding-top: 24px;
   padding-bottom: 60px;
@@ -56,11 +53,8 @@
   transition: all 0.16s ease;
 }
 
-.btn-score-edit:hover {
-  background-color: var(--cbf-green);
-}
+.btn-score-edit:hover { background-color: var(--cbf-green); }
 
-/* HERO DO PLACAR */
 .match-broadcast-hero {
   background: radial-gradient(circle at 50% 20%, #002be6 0%, #00136b 100%);
   border-radius: 16px;
@@ -109,7 +103,6 @@
   letter-spacing: 0.06em;
 }
 
-/* PLACAR CENTRAL */
 .score-hero-box {
   display: flex;
   flex-direction: column;
@@ -140,7 +133,6 @@
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* FAIXA DE LOCAL & DATA */
 .match-info-strip {
   display: grid;
   grid-template-columns: 1fr 1fr 2fr;
@@ -169,11 +161,8 @@
   color: var(--cbf-navy);
 }
 
-.item-stadium strong {
-  color: var(--cbf-blue);
-}
+.item-stadium strong { color: var(--cbf-blue); }
 
-/* ONDE ASSISTIR */
 .broadcast-channels-card {
   border: 1px solid var(--border-light);
   border-radius: 14px;
@@ -219,9 +208,6 @@
 .tag-prime      { background-color: #00a8e1; }
 .tag-indefinido { background-color: #94a3b8; }
 
-/* =========================================================
-   BLOCO: CRÔNICA DA PARTIDA (ESTILO GE.GLOBO / CBF)
-   ========================================================= */
 .chronicle-card {
   border: 1px solid var(--border-light);
   border-radius: 16px;
@@ -282,7 +268,6 @@
   border-color: var(--cbf-blue);
 }
 
-/* ÁREA DE LEITURA DA CRÔNICA */
 .chronicle-view {
   display: flex;
   flex-direction: column;
@@ -309,7 +294,7 @@
   font-size: 0.96rem;
   line-height: 1.8;
   color: #334155;
-  white-space: pre-wrap; /* Mantém os parágrafos digitados */
+  white-space: pre-wrap;
 }
 
 .chronicle-placeholder {
@@ -319,7 +304,6 @@
   line-height: 1.6;
 }
 
-/* ÁREA DO EDITOR */
 .chronicle-editor {
   display: flex;
   flex-direction: column;
@@ -362,9 +346,7 @@
   cursor: pointer;
 }
 
-.btn-editor-cancel:hover {
-  color: var(--text-dark);
-}
+.btn-editor-cancel:hover { color: var(--text-dark); }
 
 .btn-editor-save {
   font-family: 'Brasil2026', sans-serif;
@@ -379,6 +361,10 @@
   transition: all 0.16s ease;
 }
 
-.btn-editor-save:hover {
-  background-color: #1a943e;
+.btn-editor-save:hover { background-color: #1a943e; }
+
+@media (max-width: 760px) {
+  .match-center-stage { padding: 20px 18px; }
+  .match-broadcast-hero { grid-template-columns: 1fr; }
+  .match-info-strip { grid-template-columns: 1fr; }
 }

@@ -27,9 +27,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   try {
-    let savedSchedule = localStorage.getItem('brasileirao2027_schedule_v3');
+    const savedSchedule = localStorage.getItem('brasileirao2027_schedule_v3');
 
-    // Se abrir direto num celular/PC novo, carrega a temporada oficial do repositório
     if (!savedSchedule) {
       const offRes = await fetch('json/temporada_oficial_2027.json');
       if (offRes.ok) {

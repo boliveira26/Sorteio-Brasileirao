@@ -22,7 +22,7 @@
   <header class="cbf-navbar">
     <div class="container navbar-inner">
       <a href="index.html" class="cbf-brand-block" title="Início">
-        <img src="assets/img/cbf.png" alt="CBF">
+        <img src="https://assets.football-logos.cc/logos/brazil/700x700/brazil-national-team.caceec49.png" alt="CBF">
       </a>
 
       <nav class="cbf-main-nav">
@@ -30,6 +30,7 @@
         <a href="potes.html" class="nav-link">POTES</a>
         <a href="sorteio.html" class="nav-link">SORTEIO</a>
         <a href="quadro.html" class="nav-link">QUADRO</a>
+        <a href="tabela.html" class="nav-link">TABELA</a>
         <a href="regulamento.html" class="nav-link active">REGULAMENTO</a>
       </nav>
 
@@ -38,16 +39,6 @@
       </div>
     </div>
   </header>
-
-  <div class="cbf-subnav">
-    <div class="container subnav-inner">
-      <a href="index.html" class="subnav-link">INÍCIO</a>
-      <a href="potes.html" class="subnav-link">VER POTES</a>
-      <a href="sorteio.html" class="subnav-link">SORTEIO AO VIVO</a>
-      <a href="quadro.html" class="subnav-link">QUADRO GERAL</a>
-      <a href="regulamento.html" class="subnav-link active">REGULAMENTO ESPECÍFICO</a>
-    </div>
-  </div>
 
   <main class="container reg-page">
     <header class="reg-hero">
@@ -236,12 +227,10 @@
     </section>
   </main>
 
-    <script>
+  <script>
     document.addEventListener('DOMContentLoaded', () => {
       const cbfImg = document.querySelector('.cbf-brand-block img');
       if (!cbfImg) return;
-
-      cbfImg.src = "https://assets.football-logos.cc/logos/brazil/700x700/brazil-national-team.caceec49.png";
       cbfImg.addEventListener('error', () => {
         const span = document.createElement('span');
         span.className = 'cbf-logo-fallback';
@@ -249,6 +238,6 @@
         cbfImg.replaceWith(span);
       });
     });
-    </script>
+  </script>
 </body>
 </html>

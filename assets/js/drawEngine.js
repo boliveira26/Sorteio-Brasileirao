@@ -1,11 +1,4 @@
 // drawEngine.js - Motor Matemático do Brasileirão 2027 (v4 - Blindagem Total + Auditoria)
-// Regras garantidas e auditadas antes de liberar o sorteio:
-// 1) 4 jogos por pote (2 Casa 'C' + 2 Fora 'F') = 16 jogos por clube (320 no total)
-// 2) Times não-SP: máx 1 do próprio estado, máx 2 de qualquer outro estado não-SP, máx 5 de SP (máx 2 de SP por pote)
-// 3) Times de SP: máx 3 jogos contra SP no total e máx 2 jogos contra cada outro estado
-// 4) Trio da capital + Santos (COR, PAL, SAO, SAN): EXATAMENTE 1 clássico entre si na 1ª fase
-// 5) Clássicos obrigatórios garantidos: RJ(4), SP Big4(4), MG(2), PR(2), BA(2), CE(2), SC(2), RS(2)
-
 class BrasileiraoDrawEngine {
   constructor(teams) {
     this.teams = teams;
@@ -44,9 +37,9 @@ class BrasileiraoDrawEngine {
           revealed: false
         }));
 
-        // Invalida qualquer calendário antigo
         localStorage.removeItem('brasileirao2027_schedule_v3');
         localStorage.removeItem('brasileirao2027_schedule_draw_id');
+        localStorage.removeItem('brasileirao2027_scheduler_ver');
         return true;
       }
     }
@@ -98,7 +91,6 @@ class BrasileiraoDrawEngine {
       oppStateCount[last.awayId][hTeam.state]--;
     };
 
-    // ETAPA 1: CLÁSSICOS OBRIGATÓRIOS
     const addMandatoryByShort = (sA, sB) => {
       const tA = this.teamByShort.get(sA);
       const tB = this.teamByShort.get(sB);
@@ -121,7 +113,6 @@ class BrasileiraoDrawEngine {
     addMandatoryByShort("SAN", spP1[0]);
     addMandatoryByShort(spP1[1], spP1[2]);
 
-    // ETAPA 2: FECHAR OS 16 CONFRONTOS INTERNOS DE SP
     const spTeams = this.teams.filter(t => t.state === "SP");
     const spPot3Teams = spTeams.filter(t => t.pot === 3);
     const twoGameSpTeam = spPot3Teams[Math.floor(Math.random() * spPot3Teams.length)];
@@ -136,12 +127,10 @@ class BrasileiraoDrawEngine {
       return null;
     }
 
-    // ETAPA 3: DISTRIBUIR OS 144 CONFRONTOS SP x NÃO-SP (COM TRAVA MÁX 2 POR ESTADO PARA SP)
     if (!this.solveSpVsNonSp(spTeams, potHome, potAway, allEdges, playedSet, pairKey, addEdge, removeLastEdge, getStateCount)) {
       return null;
     }
 
-    // ETAPA 4: COMPLETAR OS CONFRONTOS NÃO-SP x NÃO-SP
     const canAddNonSpEdge = (homeId, awayId) => {
       if (homeId === awayId) return false;
       if (playedSet.has(pairKey(homeId, awayId))) return false;
@@ -247,14 +236,12 @@ class BrasileiraoDrawEngine {
         colNeeds[spPot] = totalFromQ;
       }
 
-      // Capacidade máxima de cada estado não-SP contra cada pote de SP
       const statesInPot = [...new Set(nonSpList.map(u => u.state))];
       const stateCap = {};
       statesInPot.forEach(st => {
         stateCap[st] = {};
         for (let q = 1; q <= 4; q++) {
           let cap = getSpStateCap(q, st);
-          // Garante que BOT (RJ no P2) sempre terá pelo menos 5 vagas utilizáveis após FLA/VAS/FLU no P1
           if (nonSpPot === 1 && st === "RJ") {
             cap = Math.min(cap, q === 3 ? 3 : 5);
           }
@@ -297,7 +284,6 @@ class BrasileiraoDrawEngine {
         }
 
         if (allBlocksOk) {
-          // Verifica se ainda sobra capacidade utilizável para PR no Pote 4 (OPE + MGA precisam 10)
           if (nonSpPot === 2) {
             let usablePrForP4 = 0;
             for (let q = 1; q <= 4; q++) {
@@ -337,7 +323,6 @@ class BrasileiraoDrawEngine {
     let steps = 0;
     const MAX_STEPS = 4000;
 
-    // Prioriza estados com mais representantes neste pote (ex: RJ no P1, RS no P2, PR/PE no P4)
     const stateFreq = {};
     nonSpList.forEach(u => { stateFreq[u.state] = (stateFreq[u.state] || 0) + 1; });
     const orderedNonSp = this.shuffle(nonSpList).sort((a, b) => stateFreq[b.state] - stateFreq[a.state]);
@@ -408,7 +393,6 @@ class BrasileiraoDrawEngine {
     const getCands = (slot) => this.shuffle(nonSpList.filter(u => {
       if (nonSpNeedCount[u.id] <= 0) return false;
       if (playedSet.has(pairKey(slot.sp.id, u.id))) return false;
-      // TRAVA CORRIGIDA: Time de SP também só pode enfrentar no máximo 2 times de cada outro estado!
       if (getStateCount(slot.sp.id, u.state) >= 2) return false;
       if (slot.isSpHome) {
         return potAway[u.id][slot.sp.pot] < 2;
@@ -503,7 +487,6 @@ class BrasileiraoDrawEngine {
     return backtrack(homeSlots);
   }
 
-  // AUDITORIA COMPLETA: Impede qualquer sorteio fora do regulamento de passar
   validateGraph(edges) {
     if (edges.length !== 320) return false;
 
@@ -658,5 +641,6 @@ class BrasileiraoDrawEngine {
     localStorage.removeItem('brasileirao2027_schedule_v2');
     localStorage.removeItem('brasileirao2027_schedule_v3');
     localStorage.removeItem('brasileirao2027_schedule_draw_id');
+    localStorage.removeItem('brasileirao2027_scheduler_ver');
   }
 }

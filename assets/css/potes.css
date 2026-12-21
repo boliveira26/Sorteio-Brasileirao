@@ -1,9 +1,6 @@
-/* =========================================================
-   FONTE OFICIAL CBF + SANS LIMPA PARA LISTAS (IGUAL AO SITE)
-   ========================================================= */
 @font-face {
   font-family: 'Brasil2026';
-  src: url('../fonts/Brasil2026.otf') format('opentype');
+  src: url('../../fonts/Brasil2026sportsfonts.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -13,13 +10,11 @@
   --white: #ffffff;
   --cbf-navy: #001164;
   --cbf-blue: #0033ff;
-  --cbf-blue-hover: #0027cc;
   --cbf-yellow: #ffdf00;
   --cbf-green: #22b14c;
   --cbf-green-light: #2bc458;
   --border-light: #e7edf6;
   --text-dark: #1e293b;
-  --text-muted: #64748b;
 }
 
 * {
@@ -42,148 +37,6 @@ body {
   padding: 0 28px;
 }
 
-/* =========================================================
-   1. BARRA MARINHO TOPO
-   ========================================================= */
-.cbf-topbar {
-  background-color: var(--cbf-navy);
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  height: 28px;
-  display: flex;
-  align-items: center;
-}
-
-.topbar-inner {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* =========================================================
-   2. NAVBAR AZUL ELÉTRICO + BLOCO AMARELO CBF
-   ========================================================= */
-.cbf-navbar {
-  background-color: var(--cbf-blue);
-  height: 66px;
-  position: relative;
-  overflow: hidden;
-}
-
-.navbar-inner {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-}
-
-/* Bloco amarelo chanfrado na esquerda */
-.cbf-brand-block {
-  position: relative;
-  height: 100%;
-  min-width: 110px;
-  background-color: var(--cbf-yellow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 28px 0 20px;
-  margin-left: -28px;
-  clip-path: polygon(0 0, 100% 0, 82% 100%, 0% 100%);
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-.cbf-brand-block img {
-  height: 44px;
-  width: auto;
-  object-fit: contain;
-  display: block;
-}
-
-.cbf-logo-fallback {
-  font-family: 'Brasil2026', sans-serif;
-  font-size: 1.25rem;
-  color: var(--cbf-navy);
-  letter-spacing: 0.05em;
-}
-
-.cbf-main-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  margin-right: auto;
-}
-
-.nav-link {
-  text-decoration: none;
-  color: var(--white);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: color 0.18s ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--cbf-yellow);
-}
-
-.navbar-pill {
-  background-color: rgba(255, 255, 255, 0.16);
-  color: var(--white);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  padding: 8px 18px;
-  border-radius: 999px;
-}
-
-/* =========================================================
-   3. SUB-BARRA BRANCA (COM INDICADOR AMARELO ATIVO)
-   ========================================================= */
-.cbf-subnav {
-  background-color: var(--white);
-  border-bottom: 1px solid var(--border-light);
-}
-
-.subnav-inner {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  height: 46px;
-}
-
-.subnav-link {
-  text-decoration: none;
-  color: #334155;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  height: 100%;
-  display: inline-flex;
-  align-items: center;
-  border-bottom: 3px solid transparent;
-  transition: all 0.18s ease;
-}
-
-.subnav-link:hover {
-  color: var(--cbf-blue);
-}
-
-.subnav-link.active {
-  color: var(--cbf-navy);
-  border-bottom-color: var(--cbf-yellow);
-}
-
-/* =========================================================
-   4. CABEÇALHO DA PÁGINA
-   ========================================================= */
 .page-content {
   padding-top: 38px;
   padding-bottom: 56px;
@@ -196,7 +49,6 @@ body {
   gap: 10px;
 }
 
-/* Tag inclinada verde idêntica à do print de Notícias */
 .cbf-green-tag {
   display: inline-block;
   background-color: var(--cbf-green);
@@ -231,9 +83,6 @@ body {
   margin: 20px 0 30px;
 }
 
-/* =========================================================
-   5. GRADE DOS 4 POTES (ESTILO PAINEL AZUL DE JOGOS DA CBF)
-   ========================================================= */
 .pots-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -244,7 +93,7 @@ body {
 .pot-panel {
   background-color: var(--cbf-blue);
   border-radius: 16px;
-  padding: 16px 14px 16px;
+  padding: 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -278,7 +127,6 @@ body {
   letter-spacing: 0.04em;
 }
 
-/* Lista dos 10 cards brancos dentro da caixa azul */
 .pot-cards-list {
   list-style: none;
   display: flex;
@@ -298,7 +146,6 @@ body {
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-/* Filete verde vertical na direita igual ao card de jogos da CBF */
 .pot-team-card::after {
   content: "";
   position: absolute;
@@ -354,38 +201,16 @@ body {
   text-overflow: ellipsis;
 }
 
-/* =========================================================
-   ANIMAÇÕES & RESPONSIVO
-   ========================================================= */
 @keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 1140px) {
-  .pots-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  .pots-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 680px) {
-  .container {
-    padding: 0 16px;
-  }
-  .cbf-brand-block {
-    margin-left: -16px;
-  }
-  .cbf-main-nav,
-  .navbar-pill {
-    display: none;
-  }
-  .pots-grid {
-    grid-template-columns: 1fr;
-  }
+  .container { padding: 0 16px; }
+  .pots-grid { grid-template-columns: 1fr; }
 }

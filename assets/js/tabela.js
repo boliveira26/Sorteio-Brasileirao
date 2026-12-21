@@ -68,7 +68,6 @@ const els = {
   btnResetScores: document.getElementById('btnResetScores'),
   navMatchesCount: document.getElementById('navMatchesCount'),
   teamFilterSelect: document.getElementById('teamFilterSelect'),
-
   matchEditModal: document.getElementById('matchEditModal'),
   modalMatchTitle: document.getElementById('modalMatchTitle'),
   inputModalDate: document.getElementById('inputModalDate'),
@@ -79,21 +78,44 @@ const els = {
   btnSaveModal: document.getElementById('btnSaveModal')
 };
 
+async function loadOfficialSeason() {
+  try {
+    const res = await fetch('json/temporada_oficial_2027.json');
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data?.draw?.matches || data.draw.matches.length !== 320) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 async function initTabela() {
   try {
     const res = await fetch('json/times.json');
     if (!res.ok) throw new Error('Erro ao carregar json/times.json');
     teams = await res.json();
 
+    const official = await loadOfficialSeason();
+
     drawEngine = new BrasileiraoDrawEngine(teams);
     drawEngine.loadState();
 
     if (drawEngine.matches.length === 0) {
-      drawEngine.generateTournament();
-      drawEngine.saveState(null);
+      if (official) {
+        drawEngine.drawId = official.draw.drawId;
+        drawEngine.matches = official.draw.matches;
+        drawEngine.drawnTeams = new Set(official.draw.drawnTeams || []);
+        drawEngine.completedTeams = new Set(official.draw.completedTeams || []);
+        drawEngine.currentPot = official.draw.currentPot || 4;
+        drawEngine.saveState(official.draw.selectedTeamId || teams[0].id);
+      } else {
+        drawEngine.generateTournament();
+        drawEngine.saveState(null);
+      }
     }
 
-    loadOrGenerateSchedule();
+    loadOrGenerateSchedule(official);
     populateTeamFilter();
     bindEvents();
     bindModalEvents();
@@ -106,7 +128,7 @@ async function initTabela() {
   }
 }
 
-function loadOrGenerateSchedule() {
+function loadOrGenerateSchedule(official) {
   localStorage.removeItem('brasileirao2027_schedule_v1');
   localStorage.removeItem('brasileirao2027_schedule_v2');
 
@@ -114,7 +136,7 @@ function loadOrGenerateSchedule() {
   const savedDrawId = localStorage.getItem('brasileirao2027_schedule_draw_id');
   const savedVer = localStorage.getItem('brasileirao2027_scheduler_ver');
 
-  if (saved && savedDrawId && savedDrawId === drawEngine.drawId && savedVer === '5') {
+  if (saved && savedDrawId && savedDrawId === drawEngine.drawId && savedVer === 'oficial-2027') {
     try {
       const parsed = JSON.parse(saved);
       if (parsed.length === 16 && parsed.every(r => r.matches && r.matches.length === 20)) {
@@ -122,8 +144,14 @@ function loadOrGenerateSchedule() {
         return;
       }
     } catch (e) {
-      console.warn("Regenerando calendário...", e);
+      console.warn("Recarregando calendário oficial...", e);
     }
+  }
+
+  if (official?.schedule && official.schedule.length === 16 && official.draw.drawId === drawEngine.drawId) {
+    schedule = official.schedule;
+    saveSchedule();
+    return;
   }
 
   const scheduler = new BrasileiraoScheduler(teams, drawEngine.matches);
@@ -133,7 +161,7 @@ function loadOrGenerateSchedule() {
 
 function saveSchedule() {
   localStorage.setItem('brasileirao2027_schedule_v3', JSON.stringify(schedule));
-  localStorage.setItem('brasileirao2027_scheduler_ver', '5');
+  localStorage.setItem('brasileirao2027_scheduler_ver', 'oficial-2027');
   if (drawEngine && drawEngine.drawId) {
     localStorage.setItem('brasileirao2027_schedule_draw_id', drawEngine.drawId);
   }
@@ -319,8 +347,8 @@ function calculateStandings() {
       (m.homeId === b.team.id && m.awayId === a.team.id)
     );
     if (direct) {
-      let aGoals = direct.homeId === a.team.id ? direct.homeScore : direct.awayScore;
-      let bGoals = direct.homeId === b.team.id ? direct.homeScore : direct.awayScore;
+      const aGoals = direct.homeId === a.team.id ? direct.homeScore : direct.awayScore;
+      const bGoals = direct.homeId === b.team.id ? direct.homeScore : direct.awayScore;
       if (bGoals !== aGoals) return bGoals - aGoals;
     }
 
