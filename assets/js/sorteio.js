@@ -30,6 +30,18 @@ const els = {
   slotsContainer: document.getElementById('slotsContainer')
 };
 
+async function loadOfficialSeason() {
+  try {
+    const res = await fetch('json/temporada_oficial_2027.json');
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data?.draw?.matches || data.draw.matches.length !== 320) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 async function initDrawPage() {
   try {
     const res = await fetch('json/times.json');
@@ -40,11 +52,26 @@ async function initDrawPage() {
     const savedSelectedId = engine.loadState();
 
     if (engine.matches.length === 0) {
-      engine.generateTournament();
-      engine.saveState(null);
-    }
+      const official = await loadOfficialSeason();
+      if (official) {
+        engine.drawId = official.draw.drawId;
+        engine.matches = official.draw.matches;
+        engine.drawnTeams = new Set(official.draw.drawnTeams || []);
+        engine.completedTeams = new Set(official.draw.completedTeams || []);
+        engine.currentPot = official.draw.currentPot || 4;
+        selectedTeamId = official.draw.selectedTeamId || teams[0].id;
+        engine.saveState(selectedTeamId);
 
-    if (savedSelectedId) {
+        if (official.schedule && official.schedule.length === 16) {
+          localStorage.setItem('brasileirao2027_schedule_v3', JSON.stringify(official.schedule));
+          localStorage.setItem('brasileirao2027_schedule_draw_id', official.draw.drawId);
+          localStorage.setItem('brasileirao2027_scheduler_ver', 'oficial-2027');
+        }
+      } else {
+        engine.generateTournament();
+        engine.saveState(null);
+      }
+    } else if (savedSelectedId) {
       selectedTeamId = savedSelectedId;
     }
 
@@ -89,7 +116,7 @@ function bindEvents() {
 
   els.btnResetDraw.addEventListener('click', () => {
     if (isAnimating) return;
-    if (confirm('Deseja reiniciar o sorteio do zero? Todos os confrontos atuais serão apagados.')) {
+    if (confirm('Deseja reiniciar o sorteio do zero? Um novo sorteio aleatório será criado (o oficial continua salvo no repositório).')) {
       engine.clearState();
       selectedTeamId = null;
       engine = new BrasileiraoDrawEngine(teams);

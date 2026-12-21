@@ -5,9 +5,17 @@ let currentRound = null;
 let teamMap = new Map();
 let fullSchedule = [];
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const cbfImg = document.querySelector('.cbf-brand-block img');
-  if (cbfImg) cbfImg.src = CBF_LOGO_URL;
+  if (cbfImg) {
+    cbfImg.src = CBF_LOGO_URL;
+    cbfImg.addEventListener('error', () => {
+      const span = document.createElement('span');
+      span.className = 'cbf-logo-fallback';
+      span.textContent = 'CBF';
+      cbfImg.replaceWith(span);
+    });
+  }
 
   const params = new URLSearchParams(window.location.search);
   const matchId = Number(params.get('id'));
@@ -18,38 +26,56 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  const savedSchedule = localStorage.getItem('brasileirao2027_schedule_v3');
-  if (!savedSchedule) {
-    alert("Calendário não carregado.");
-    window.location.href = "tabela.html";
-    return;
-  }
+  try {
+    let savedSchedule = localStorage.getItem('brasileirao2027_schedule_v3');
 
-  fullSchedule = JSON.parse(savedSchedule);
-
-  fetch('json/times.json')
-    .then(r => r.json())
-    .then(teams => {
-      teamMap = new Map(teams.map(t => [t.id, t]));
-
-      for (const r of fullSchedule) {
-        const m = r.matches.find(item => item.id === matchId);
-        if (m) {
-          currentMatch = m;
-          currentRound = r.roundNumber;
-          break;
+    // Se abrir direto num celular/PC novo, carrega a temporada oficial do repositório
+    if (!savedSchedule) {
+      const offRes = await fetch('json/temporada_oficial_2027.json');
+      if (offRes.ok) {
+        const official = await offRes.json();
+        if (official?.schedule?.length === 16) {
+          fullSchedule = official.schedule;
+          localStorage.setItem('brasileirao2027_schedule_v3', JSON.stringify(fullSchedule));
+          localStorage.setItem('brasileirao2027_schedule_draw_id', official.draw.drawId);
+          localStorage.setItem('brasileirao2027_scheduler_ver', 'oficial-2027');
         }
       }
+    } else {
+      fullSchedule = JSON.parse(savedSchedule);
+    }
 
-      if (!currentMatch) {
-        alert("Jogo não encontrado na tabela.");
-        window.location.href = "tabela.html";
-        return;
+    if (!fullSchedule || fullSchedule.length === 0) {
+      alert("Calendário não carregado.");
+      window.location.href = "tabela.html";
+      return;
+    }
+
+    const teamsRes = await fetch('json/times.json');
+    const teams = await teamsRes.json();
+    teamMap = new Map(teams.map(t => [t.id, t]));
+
+    for (const r of fullSchedule) {
+      const m = r.matches.find(item => item.id === matchId);
+      if (m) {
+        currentMatch = m;
+        currentRound = r.roundNumber;
+        break;
       }
+    }
 
-      renderMatchPage();
-      bindChronicleEvents();
-    });
+    if (!currentMatch) {
+      alert("Jogo não encontrado na tabela.");
+      window.location.href = "tabela.html";
+      return;
+    }
+
+    renderMatchPage();
+    bindChronicleEvents();
+  } catch (err) {
+    console.error(err);
+    alert("Erro ao carregar os dados da partida.");
+  }
 });
 
 function renderMatchPage() {
